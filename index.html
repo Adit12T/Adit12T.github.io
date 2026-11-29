@@ -290,6 +290,7 @@
       <a class="brand" href="#top"><span class="mark" aria-hidden="true">AT</span>Aditya Tripathi</a>
       <ul>
         <li><a href="#work">Projects</a></li>
+        <li><a href="#ai-projects">AI projects</a></li>
         <li><a href="#open-source">Open source</a></li>
         <li><a href="#capabilities">Capabilities</a></li>
         <li><a href="#career">Career</a></li>
@@ -413,6 +414,7 @@
                   <li>Designed and built the MCP server in Spring Boot so both agents share one tool layer.</li>
                   <li>Exposed four tool groups: EDI comparison, mapping and rule retrieval, Java source search, and log and doc lookup.</li>
                   <li>Built the MCP tool security: authentication, scoped access per tool, input validation and audit logging.</li>
+                  <li>Added human approval for large refunds: the agent can only ask, a person approves, and nobody can approve their own request.</li>
                 </ul>
               </div>
             </div>
@@ -423,7 +425,7 @@
               <li class="pill">Java 21</li><li class="pill">Spring Boot</li><li class="pill">Spring AI</li><li class="pill">MCP</li><li class="pill">OAuth 2.1 / JWT</li><li class="pill">Resilience4j</li><li class="pill">Redis</li><li class="pill">Micrometer</li><li class="pill">Docker</li><li class="pill">GitHub Actions</li>
             </ul>
             <div class="card-foot">
-              <span class="proof">public demo · 5 tools · 2 prompts · 22 tests in CI</span>
+              <span class="proof">public demo · 6 tools · 35 tests · 65-case eval suite gates every push</span>
               <a class="link" href="https://github.com/Adit12T/spring-boot-mcp-server" rel="noopener">View the demo code on GitHub →</a>
             </div>
           </article>
@@ -438,7 +440,7 @@
               <ul>
                 <li>Pulls errors and stack traces from Kibana and traces each one to the exact class and line.</li>
                 <li>Works out the root cause and recommends fixes inside IntelliJ IDEA Ultimate, where developers already work.</li>
-                <li>Closes the loop: drafts a regression test, then re-checks Kibana to confirm the error no longer appears.</li>
+                <li>Closes the loop: writes a regression test that fails on the bug and passes after the fix, confirms the failure is reproducible, then re-checks Kibana to confirm the error no longer appears.</li>
               </ul>
             </div>
             <div class="flowline" aria-label="Pipeline">
@@ -448,6 +450,7 @@
               <li class="pill">Claude</li><li class="pill">MCP</li><li class="pill">Java</li><li class="pill">Kibana</li><li class="pill">IntelliJ IDEA</li>
             </ul>
             <div class="card-foot">
+              <span class="proof">eval 10/10 · tests fail before, pass after the fix</span>
               <a class="link" href="https://github.com/Adit12T/java-debugging-agent-demo" rel="noopener">View the demo code on GitHub →</a>
             </div>
           </article>
@@ -463,6 +466,7 @@
                 <li>Finds clients enabled in both environments, so every comparison is like-for-like.</li>
                 <li>Pulls each client's EDI files for a chosen line of business and compares them item by item.</li>
                 <li>Turns raw differences into a readable report: missing, duplicate and extra items, each with a likely cause.</li>
+                <li>Adds a release decision written by Claude or any OpenAI-compatible model, checked against a policy in code so a model can never drop or downgrade a finding.</li>
               </ul>
             </div>
             <div class="flowline" aria-label="Pipeline">
@@ -472,6 +476,7 @@
               <li class="pill">Claude</li><li class="pill">MCP</li><li class="pill">Java</li><li class="pill">EDI</li><li class="pill">IntelliJ IDEA</li>
             </ul>
             <div class="card-foot">
+              <span class="proof">eval 10/10 · precision and recall 1.00</span>
               <a class="link" href="https://github.com/Adit12T/edi-reconciliation-agent-demo" rel="noopener">View the demo code on GitHub →</a>
             </div>
           </article>
@@ -527,6 +532,45 @@
     </section>
 
     <!-- OPEN SOURCE -->
+    <section id="ai-projects" aria-labelledby="ai-title">
+      <div class="wrap">
+        <p class="kicker">AI engineering</p>
+        <h2 id="ai-title">Agents, RAG and the evaluator that tests them</h2>
+        <p class="section-intro">Built in the open with Apache-2.0 licenses. Every repo runs its tests in CI, and one evaluator gates the agents on each push.</p>
+        <div class="repo-grid">
+          <article class="repo">
+            <p class="tagline">Evaluation · CI quality gate</p>
+            <h3>ai-eval</h3>
+            <p>One evaluator for all my AI projects: golden sets, generated test data, metamorphic checks, real-token security matrices and hard gates. Results are stored over time in Postgres.</p>
+            <p><strong>Latest:</strong> debugging agent 10/10 · EDI agent 10/10 · auto-agent guardrails 7/7 · MCP server suite against the live stack.</p>
+            <ul class="pills" aria-label="Tech stack"><li class="pill">Python</li><li class="pill">GitHub Actions</li><li class="pill">Supabase Postgres</li><li class="pill">LLM-as-judge</li></ul>
+            <div class="repo-links"><a class="link" href="https://github.com/Adit12T/ai-eval" rel="noopener">Code →</a></div>
+          </article>
+          <article class="repo">
+            <p class="tagline">RAG · Document chat</p>
+            <h3>local-rag</h3>
+            <p>Agentic, corrective RAG over your own folders and uploads. Answers are graded and verified sentence by sentence, it re-searches unsupported claims, and the index updates itself when files change.</p>
+            <ul class="pills" aria-label="Tech stack"><li class="pill">Python</li><li class="pill">Ollama</li><li class="pill">OpenAI-compatible</li><li class="pill">Chroma / pgvector</li><li class="pill">FastAPI</li></ul>
+            <div class="repo-links"><a class="link" href="https://github.com/Adit12T/local-rag" rel="noopener">Code →</a></div>
+          </article>
+          <article class="repo">
+            <p class="tagline">Assistant · Private by design</p>
+            <h3>adi-gpt</h3>
+            <p>A personal assistant that runs on your own machine: memory, document answers with citations, tools and optional web search through your own SearXNG. Nothing leaves your machine unless you turn web search on.</p>
+            <ul class="pills" aria-label="Tech stack"><li class="pill">Python</li><li class="pill">Ollama</li><li class="pill">FastAPI</li><li class="pill">SQLite</li></ul>
+            <div class="repo-links"><a class="link" href="https://github.com/Adit12T/adi-gpt" rel="noopener">Code →</a></div>
+          </article>
+          <article class="repo">
+            <p class="tagline">Autonomous agent · Guardrails</p>
+            <h3>auto-agent</h3>
+            <p>A task agent that plans, uses tools and checks its progress. File access is limited to one workspace, web fetches cannot reach localhost or your network, and shell commands need approval.</p>
+            <ul class="pills" aria-label="Tech stack"><li class="pill">Python</li><li class="pill">Ollama</li><li class="pill">Tool calling</li></ul>
+            <div class="repo-links"><a class="link" href="https://github.com/Adit12T/auto-agent" rel="noopener">Code →</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="open-source" aria-labelledby="oss-title">
       <div class="wrap">
         <p class="kicker">Open source</p>
