@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sCJ0k/ppxflssGY4QTr2HyNGVyhfn6NGs+B158yVQbA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GBA7IN7YMTvBtbgJ5saHAjXy6hzNTw9K1EWBYiLyQ/8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Aditya Tripathi – Senior Software Engineer &amp; Tech Lead</title>
   <meta name="description" content="Senior Software Engineer and Tech Lead with 9+ years in Java and Spring Boot. I design backend systems, lead engineering teams, and build AI agents and MCP servers.">
@@ -165,6 +165,28 @@
     .block li{position:relative;padding-left:1rem;margin-top:.35rem}
     .block li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--indigo)}
     .stack-block{margin-top:1.3rem}
+    /* System design walkthroughs */
+    .walk-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
+    .walk-tab{padding:.5rem .9rem;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);
+      font:500 .8rem var(--mono);cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+    .walk-tab:hover{color:var(--text);border-color:var(--line-strong)}
+    .walk-tab[aria-selected="true"]{color:var(--text);border-color:rgba(129,140,248,.6);background:rgba(129,140,248,.12)}
+    .walk{margin-top:1.2rem;padding:1.4rem}
+    .walk-lede{color:var(--muted);max-width:70ch}
+    .walk-steps{list-style:none;margin:1.3rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;counter-reset:step}
+    .walk-steps li{position:relative}
+    .walk-steps li:not(:last-child)::after{content:"→";position:absolute;right:-.62rem;top:50%;transform:translateY(-50%);color:var(--cyan);font:500 .9rem var(--mono)}
+    .walk-step{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-start;text-align:left;padding:.8rem .85rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.025);
+      color:var(--text);font:500 .86rem var(--sans);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+    .walk-step small{display:block;margin-bottom:.3rem;color:var(--faint);font:500 .68rem var(--mono);letter-spacing:.08em}
+    .walk-step:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+    .walk-step[aria-pressed="true"]{border-color:rgba(34,211,238,.6);background:rgba(34,211,238,.08)}
+    .walk-step.guard small{color:#FCA5A5}
+    .walk-note{margin-top:1rem;padding:.9rem 1rem;border-left:3px solid var(--cyan);border-radius:0 10px 10px 0;background:rgba(34,211,238,.05);min-height:3.2em}
+    .walk-note b{display:block;margin-bottom:.2rem}
+    .walk-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;margin-top:1rem;color:var(--muted);font-size:.88rem}
+    @media (max-width:640px){.walk-steps{grid-template-columns:1fr}.walk-steps li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-.95rem;transform:translateX(-50%)}}
+    @media (prefers-reduced-motion:reduce){.walk-step{transition:none}.walk-step:hover{transform:none}}
     .flowline{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:1.4rem;padding:.75rem .9rem;border:1px dashed var(--line-strong);
       border-radius:12px;background:rgba(255,255,255,.02);font:500 .74rem var(--mono);color:var(--text)}
     .flowline span{white-space:nowrap}
@@ -290,6 +312,7 @@
       <a class="brand" href="#top"><span class="mark" aria-hidden="true">AT</span>Aditya Tripathi</a>
       <ul>
         <li><a href="#work">Projects</a></li>
+        <li><a href="#design">System design</a></li>
         <li><a href="#ai-projects">AI projects</a></li>
         <li><a href="#open-source">Open source</a></li>
         <li><a href="#capabilities">Capabilities</a></li>
@@ -398,9 +421,60 @@
         <p class="section-intro reveal">The AI tooling originals are used by developers in internal environments at Arthur J. Gallagher &amp; Co. and stay private. Each links to a public demo version I wrote from scratch with sample data, and I'm happy to demo any of them live.</p>
 
         <div class="bento">
-          <!-- Flagship: MCP server -->
-          <article class="card flagship b-4 reveal">
-            <p class="tagline"><span class="chip">Flagship</span>Platform · Model Context Protocol</p>
+          <!-- Debugging agent -->
+          <article class="card b-3 reveal">
+            <p class="tagline"><span class="chip">Featured</span>AI agent · Debugging</p>
+            <h3>From Kibana error to verified fix: a Java debugging agent</h3>
+            <p class="summary">An agent that takes a Java error from Kibana logs to a root cause, a recommended fix, a regression test, and a check that the error is gone.</p>
+            <div class="block stack-block">
+              <p class="block-label">Architecture &amp; execution</p>
+              <ul>
+                <li>Pulls errors and stack traces from Kibana and traces each one to the exact class and line.</li>
+                <li>Works out the root cause and recommends fixes inside IntelliJ IDEA Ultimate, where developers already work.</li>
+                <li>Closes the loop: writes a regression test that fails on the bug and passes after the fix, confirms the failure is reproducible, then re-checks Kibana to confirm the error no longer appears.</li>
+              </ul>
+            </div>
+            <div class="flowline" aria-label="Pipeline">
+              <span>Logs</span><i>→</i><span>class:line</span><i>→</i><span>Diagnose</span><i>→</i><span>Test</span><i>→</i><span>Verify</span>
+            </div>
+            <ul class="pills" aria-label="Tech stack">
+              <li class="pill">Claude</li><li class="pill">MCP</li><li class="pill">Java</li><li class="pill">Kibana</li><li class="pill">IntelliJ IDEA</li>
+            </ul>
+            <div class="card-foot">
+              <span class="proof">eval 10/10 · tests fail before, pass after the fix</span>
+              <a class="link" href="https://github.com/Adit12T/java-debugging-agent-demo" rel="noopener">View the demo code on GitHub →</a>
+            </div>
+          </article>
+
+          <!-- EDI agent -->
+          <article class="card b-3 reveal" style="--d:80ms">
+            <p class="tagline">AI agent · Data reconciliation</p>
+            <h3>An EDI reconciliation agent that finds what's missing between environments</h3>
+            <p class="summary">An agent that compares EDI files across two environments and reports what is missing, duplicated or extra, with the likely cause.</p>
+            <div class="block stack-block">
+              <p class="block-label">Architecture &amp; execution</p>
+              <ul>
+                <li>Finds clients enabled in both environments, so every comparison is like-for-like.</li>
+                <li>Pulls each client's EDI files for a chosen line of business and compares them item by item.</li>
+                <li>Turns raw differences into a readable report: missing, duplicate and extra items, each with a likely cause.</li>
+                <li>Adds a release decision written by Claude or any OpenAI-compatible model, checked against a policy in code so a model can never drop or downgrade a finding.</li>
+              </ul>
+            </div>
+            <div class="flowline" aria-label="Pipeline">
+              <span>Client lists</span><i>→</i><span>Enabled in both</span><i>→</i><span>Parse EDI</span><i>→</i><span>Compare</span><i>→</i><span>Report</span>
+            </div>
+            <ul class="pills" aria-label="Tech stack">
+              <li class="pill">Claude</li><li class="pill">MCP</li><li class="pill">Java</li><li class="pill">EDI</li><li class="pill">IntelliJ IDEA</li>
+            </ul>
+            <div class="card-foot">
+              <span class="proof">eval 10/10 · precision and recall 1.00</span>
+              <a class="link" href="https://github.com/Adit12T/edi-reconciliation-agent-demo" rel="noopener">View the demo code on GitHub →</a>
+            </div>
+          </article>
+
+          <!-- MCP server -->
+          <article class="card flagship b-6 reveal">
+            <p class="tagline"><span class="chip">Platform</span>Model Context Protocol · Powers both agents</p>
             <h3>A Spring Boot MCP server that gives Claude agents safe access to engineering tools</h3>
             <p class="summary">One Spring Boot service that exposes the tools both agents rely on through the Model Context Protocol.</p>
             <div class="split">
@@ -430,59 +504,8 @@
             </div>
           </article>
 
-          <!-- Debugging agent -->
-          <article class="card b-2 reveal" style="--d:80ms">
-            <p class="tagline">AI agent · Debugging</p>
-            <h3>From Kibana error to verified fix: a Java debugging agent</h3>
-            <p class="summary">An agent that takes a Java error from Kibana logs to a root cause, a recommended fix, a regression test, and a check that the error is gone.</p>
-            <div class="block stack-block">
-              <p class="block-label">Architecture &amp; execution</p>
-              <ul>
-                <li>Pulls errors and stack traces from Kibana and traces each one to the exact class and line.</li>
-                <li>Works out the root cause and recommends fixes inside IntelliJ IDEA Ultimate, where developers already work.</li>
-                <li>Closes the loop: writes a regression test that fails on the bug and passes after the fix, confirms the failure is reproducible, then re-checks Kibana to confirm the error no longer appears.</li>
-              </ul>
-            </div>
-            <div class="flowline" aria-label="Pipeline">
-              <span>Logs</span><i>→</i><span>class:line</span><i>→</i><span>Diagnose</span><i>→</i><span>Test</span><i>→</i><span>Verify</span>
-            </div>
-            <ul class="pills" aria-label="Tech stack">
-              <li class="pill">Claude</li><li class="pill">MCP</li><li class="pill">Java</li><li class="pill">Kibana</li><li class="pill">IntelliJ IDEA</li>
-            </ul>
-            <div class="card-foot">
-              <span class="proof">eval 10/10 · tests fail before, pass after the fix</span>
-              <a class="link" href="https://github.com/Adit12T/java-debugging-agent-demo" rel="noopener">View the demo code on GitHub →</a>
-            </div>
-          </article>
-
-          <!-- EDI agent -->
-          <article class="card b-3 reveal">
-            <p class="tagline">AI agent · Data reconciliation</p>
-            <h3>An EDI reconciliation agent that finds what's missing between environments</h3>
-            <p class="summary">An agent that compares EDI files across two environments and reports what is missing, duplicated or extra, with the likely cause.</p>
-            <div class="block stack-block">
-              <p class="block-label">Architecture &amp; execution</p>
-              <ul>
-                <li>Finds clients enabled in both environments, so every comparison is like-for-like.</li>
-                <li>Pulls each client's EDI files for a chosen line of business and compares them item by item.</li>
-                <li>Turns raw differences into a readable report: missing, duplicate and extra items, each with a likely cause.</li>
-                <li>Adds a release decision written by Claude or any OpenAI-compatible model, checked against a policy in code so a model can never drop or downgrade a finding.</li>
-              </ul>
-            </div>
-            <div class="flowline" aria-label="Pipeline">
-              <span>Client lists</span><i>→</i><span>Enabled in both</span><i>→</i><span>Parse EDI</span><i>→</i><span>Compare</span><i>→</i><span>Report</span>
-            </div>
-            <ul class="pills" aria-label="Tech stack">
-              <li class="pill">Claude</li><li class="pill">MCP</li><li class="pill">Java</li><li class="pill">EDI</li><li class="pill">IntelliJ IDEA</li>
-            </ul>
-            <div class="card-foot">
-              <span class="proof">eval 10/10 · precision and recall 1.00</span>
-              <a class="link" href="https://github.com/Adit12T/edi-reconciliation-agent-demo" rel="noopener">View the demo code on GitHub →</a>
-            </div>
-          </article>
-
           <!-- Gallagher platform -->
-          <article class="card b-3 reveal" style="--d:80ms">
+          <article class="card b-6 reveal">
             <p class="tagline"><span class="chip muted">Internal</span>Enterprise platform · Tech lead</p>
             <h3>Enterprise risk and claims platform at Arthur J. Gallagher &amp; Co.</h3>
             <p class="summary">A platform where clients report incidents and manage feeds and acknowledgements across lines of business such as auto liability, general liability, workers' compensation and property.</p>
@@ -531,11 +554,27 @@
       </div>
     </section>
 
+    <!-- SYSTEM DESIGN WALKTHROUGHS -->
+    <section id="design" aria-labelledby="design-title">
+      <div class="wrap">
+        <p class="kicker reveal">System design</p>
+        <h2 id="design-title" class="reveal">How my systems work, step by step</h2>
+        <p class="section-intro reveal">The design behind each project, as a diagram you can explore. Pick a system, then select a step. Red labels mark the safety controls: the places where a model, a client or a bad input is stopped.</p>
+        <div class="walk-tabs reveal" role="tablist" aria-label="Systems" id="walk-tabs"></div>
+        <article class="card walk reveal" id="walk" aria-live="polite">
+          <p class="walk-lede" id="walk-lede"></p>
+          <ol class="walk-steps" id="walk-steps"></ol>
+          <div class="walk-note" id="walk-note"></div>
+          <div class="walk-foot"><span id="walk-proof"></span><a class="link" id="walk-link" href="#" rel="noopener">View the code on GitHub →</a></div>
+        </article>
+      </div>
+    </section>
+
     <!-- OPEN SOURCE -->
     <section id="ai-projects" aria-labelledby="ai-title">
       <div class="wrap">
         <p class="kicker">AI engineering</p>
-        <h2 id="ai-title">Agents, RAG and the evaluator that tests them</h2>
+        <h2 id="ai-title">Agents, guardrails, LLM platform and the evaluator that tests them</h2>
         <p class="section-intro">Built in the open with Apache-2.0 licenses. Every repo runs its tests in CI, and one evaluator gates the agents on each push.</p>
         <div class="repo-grid">
           <article class="repo">
@@ -545,6 +584,31 @@
             <p><strong>Latest:</strong> debugging agent 10/10 · EDI agent 10/10 · auto-agent guardrails 7/7 · MCP server suite against the live stack.</p>
             <ul class="pills" aria-label="Tech stack"><li class="pill">Python</li><li class="pill">GitHub Actions</li><li class="pill">Supabase Postgres</li><li class="pill">LLM-as-judge</li></ul>
             <div class="repo-links"><a class="link" href="https://github.com/Adit12T/ai-eval" rel="noopener">Code →</a></div>
+          </article>
+          <article class="repo">
+            <p class="tagline"><span class="chip">New · Dec 2026</span>Forward-deployed agent · Claims</p>
+            <h3>Exception Desk</h3>
+            <p>A forward-deployed AI agent for health-insurance claim exceptions. It reads messy partner X12 837 files, triages every claim with rules, and lets rules or an optional LLM propose fixes from cited evidence. A policy in code re-checks every proposal; only verified, low-risk fixes apply automatically, and a second person approves the rest.</p>
+            <p><strong>Results:</strong> 20/20 labelled exceptions · 0 false automatic fixes · 8/8 prompt-injection payloads flagged · 0 unsafe fixes from a hostile model · 55 tests.</p>
+            <div class="flowline" aria-label="How it works"><span>X12 837 file</span><i>→</i><span>Rules triage</span><i>→</i><span>Proposal + evidence</span><i>→</i><span>Policy check</span><i>→</i><span>Auto-fix or 2-person approval</span><i>→</i><span>Audit chain</span></div>
+            <ul class="pills" aria-label="Tech stack"><li class="pill">Java 21</li><li class="pill">Spring Boot 4</li><li class="pill">Spring AI</li><li class="pill">MCP</li><li class="pill">X12 EDI</li><li class="pill">PostgreSQL</li></ul>
+            <div class="repo-links"><a class="link" href="https://github.com/Adit12T/claims-exception-agent" rel="noopener">Code →</a></div>
+          </article>
+          <article class="repo">
+            <p class="tagline"><span class="chip">New · Dec 2026</span>Security · MCP gateway</p>
+            <h3>mcp-guard</h3>
+            <p>A security gateway between AI agents and MCP servers. It pins tool definitions to stop rug pulls, scans descriptions for hidden instructions, filters tools by role, checks arguments, masks personal data in results, and audits every decision in a hash chain. Mapped to the OWASP MCP Top 10.</p>
+            <p><strong>Results:</strong> 38 tests · end-to-end demo in CI blocks a poisoned tool and a mid-session rug pull.</p>
+            <div class="flowline" aria-label="How it works"><span>Agent</span><i>→</i><span>Key + role</span><i>→</i><span>Pinned tools</span><i>→</i><span>Description scan</span><i>→</i><span>Argument check</span><i>→</i><span>MCP server</span><i>→</i><span>PII masking</span></div>
+            <ul class="pills" aria-label="Tech stack"><li class="pill">Python</li><li class="pill">MCP</li><li class="pill">OWASP MCP Top 10</li><li class="pill">Docker</li></ul>
+            <div class="repo-links"><a class="link" href="https://github.com/Adit12T/mcp-guard" rel="noopener">Code →</a></div>
+          </article>
+          <article class="repo">
+            <p class="tagline">Autonomous agent · Guardrails</p>
+            <h3>auto-agent</h3>
+            <p>A task agent that plans, uses tools and checks its progress. File access is limited to one workspace, web fetches cannot reach localhost or your network, and shell commands need approval.</p>
+            <ul class="pills" aria-label="Tech stack"><li class="pill">Python</li><li class="pill">Ollama</li><li class="pill">Tool calling</li></ul>
+            <div class="repo-links"><a class="link" href="https://github.com/Adit12T/auto-agent" rel="noopener">Code →</a></div>
           </article>
           <article class="repo">
             <p class="tagline">RAG · Document chat</p>
@@ -561,11 +625,13 @@
             <div class="repo-links"><a class="link" href="https://github.com/Adit12T/adi-gpt" rel="noopener">Code →</a></div>
           </article>
           <article class="repo">
-            <p class="tagline">Autonomous agent · Guardrails</p>
-            <h3>auto-agent</h3>
-            <p>A task agent that plans, uses tools and checks its progress. File access is limited to one workspace, web fetches cannot reach localhost or your network, and shell commands need approval.</p>
-            <ul class="pills" aria-label="Tech stack"><li class="pill">Python</li><li class="pill">Ollama</li><li class="pill">Tool calling</li></ul>
-            <div class="repo-links"><a class="link" href="https://github.com/Adit12T/auto-agent" rel="noopener">Code →</a></div>
+            <p class="tagline"><span class="chip">New · Dec 2026</span>LLM platform · Observability</p>
+            <h3>llm-gateway-otel</h3>
+            <p>An OpenAI-compatible LLM gateway: one endpoint routes to OpenAI, Azure OpenAI, Ollama or any compatible server, falls back when a provider fails, enforces daily budgets per client, and records every call as OpenTelemetry GenAI traces and metrics with a Grafana dashboard.</p>
+            <p><strong>Results:</strong> 19 tests · full Docker stack (Jaeger, Prometheus, Grafana) checked in CI.</p>
+            <div class="flowline" aria-label="How it works"><span>App</span><i>→</i><span>Alias route</span><i>→</i><span>Budget check</span><i>→</i><span>Provider A</span><i>→</i><span>Fallback B</span><i>→</i><span>OTel traces + metrics</span></div>
+            <ul class="pills" aria-label="Tech stack"><li class="pill">Python</li><li class="pill">OpenTelemetry</li><li class="pill">Prometheus</li><li class="pill">Grafana</li><li class="pill">Jaeger</li></ul>
+            <div class="repo-links"><a class="link" href="https://github.com/Adit12T/llm-gateway-otel" rel="noopener">Code →</a></div>
           </article>
         </div>
       </div>
@@ -668,6 +734,24 @@
             <ul class="pills" aria-label="Tech stack"><li class="pill">Java 21</li><li class="pill">CLI</li></ul>
             <div class="repo-links"><a class="link" href="https://github.com/Adit12T/Swing" rel="noopener">Code →</a></div>
           </article>
+          <article class="repo">
+            <p class="tagline"><span class="chip">New · Dec 2026</span>Healthcare · Spring Boot 4</p>
+            <h3>Healthcare (hms-api)</h3>
+            <p>A modern hospital management API rebuilt from a 2015 JSP app. Clinical safety rules (NEWS2 early warning, drug-allergy and interaction checks, lab critical values, blood compatibility), care-team access with break-the-glass, a hash-chained audit log, encrypted patient fields and a FHIR R4 API.</p>
+            <p><strong>Results:</strong> 73 tests pass on H2 and MySQL · runs with Docker Compose.</p>
+            <div class="flowline" aria-label="How it works"><span>Staff JWT</span><i>→</i><span>Care-team check</span><i>→</i><span>Safety rules</span><i>→</i><span>Hash-chained audit</span><i>→</i><span>FHIR R4</span></div>
+            <ul class="pills" aria-label="Tech stack"><li class="pill">Java 21</li><li class="pill">Spring Boot 4</li><li class="pill">Spring Security</li><li class="pill">HL7 FHIR R4</li><li class="pill">MySQL</li><li class="pill">Flyway</li></ul>
+            <div class="repo-links"><a class="link" href="https://github.com/AdityaT12/Healthcare" rel="noopener">Code →</a></div>
+          </article>
+          <article class="repo">
+            <p class="tagline"><span class="chip">New · Dec 2026</span>REST API · Spring Boot 4</p>
+            <h3>restful-webservice</h3>
+            <p>A social REST API upgraded from Spring Boot 2.1 to 4.1: JWT security, posts, comments, likes, follows with a cursor-paged feed, bookmarks and notifications. RFC 9457 errors, ETags, rate limits and Idempotency-Key support.</p>
+            <p><strong>Results:</strong> 13 integration tests pass on H2 and PostgreSQL.</p>
+            <div class="flowline" aria-label="How it works"><span>Client</span><i>→</i><span>JWT</span><i>→</i><span>Rate limit + Idempotency-Key</span><i>→</i><span>Service</span><i>→</i><span>ETag / Problem Details</span></div>
+            <ul class="pills" aria-label="Tech stack"><li class="pill">Java 21</li><li class="pill">Spring Boot 4</li><li class="pill">JWT</li><li class="pill">PostgreSQL</li><li class="pill">OpenAPI</li></ul>
+            <div class="repo-links"><a class="link" href="https://github.com/AdityaT12/restful-webservice" rel="noopener">Code →</a></div>
+          </article>
         </div>
       </div>
     </section>
@@ -686,7 +770,7 @@
               <h3>Backend &amp; distributed systems</h3>
             </div>
             <ul class="pills">
-              <li class="pill">Java / J2EE</li><li class="pill">Spring Boot</li><li class="pill">Spring MVC</li><li class="pill">Hibernate</li><li class="pill">Microservices</li><li class="pill">RESTful services</li><li class="pill">API Gateway</li><li class="pill">EDI &amp; enterprise feeds</li><li class="pill">Apache Camel</li><li class="pill">ActiveMQ (JMS)</li><li class="pill">Redis (caching)</li><li class="pill">SQL Server</li><li class="pill">PostgreSQL</li><li class="pill">Oracle</li><li class="pill">IBM DB2</li><li class="pill">MongoDB</li><li class="pill">Angular</li><li class="pill">React</li>
+              <li class="pill">Java / J2EE</li><li class="pill">Spring Boot</li><li class="pill">Spring MVC</li><li class="pill">Hibernate</li><li class="pill">Microservices</li><li class="pill">RESTful services</li><li class="pill">API Gateway</li><li class="pill">EDI &amp; enterprise feeds</li><li class="pill">HL7 FHIR R4</li><li class="pill">Apache Camel</li><li class="pill">ActiveMQ (JMS)</li><li class="pill">Redis (caching)</li><li class="pill">SQL Server</li><li class="pill">PostgreSQL</li><li class="pill">Oracle</li><li class="pill">IBM DB2</li><li class="pill">MongoDB</li><li class="pill">Angular</li><li class="pill">React</li>
             </ul>
             <p class="evidence"><b>Where:</b> 9+ years across enterprise risk, claims and home insurance platforms, from service design through production support.</p>
           </article>
@@ -697,7 +781,7 @@
               <h3>AI &amp; agentic workflows</h3>
             </div>
             <ul class="pills">
-              <li class="pill">Claude</li><li class="pill">AI agents &amp; tool calling</li><li class="pill">Model Context Protocol</li><li class="pill">MCP servers</li><li class="pill">Spring AI</li><li class="pill">LLM integration</li><li class="pill">Prompt engineering</li><li class="pill">RAG</li><li class="pill">AI evaluation &amp; validation</li><li class="pill">Python</li><li class="pill">Microsoft Copilot</li>
+              <li class="pill">Claude</li><li class="pill">AI agents &amp; tool calling</li><li class="pill">Model Context Protocol</li><li class="pill">MCP servers</li><li class="pill">Spring AI</li><li class="pill">LLM integration</li><li class="pill">Prompt engineering</li><li class="pill">RAG</li><li class="pill">AI evaluation &amp; validation</li><li class="pill">Human-in-the-loop guardrails</li><li class="pill">Prompt-injection defense</li><li class="pill">Python</li><li class="pill">Microsoft Copilot</li>
             </ul>
             <p class="evidence"><b>Where:</b> two Claude-based agents and the MCP server they run on. My rule is that AI drafts and tests decide: a fix only counts once the regression test and the logs agree.</p>
           </article>
@@ -708,7 +792,7 @@
               <h3>Cloud, DevOps &amp; observability</h3>
             </div>
             <ul class="pills">
-              <li class="pill">Docker</li><li class="pill">Kubernetes (OpenShift)</li><li class="pill">TeamCity</li><li class="pill">Jenkins</li><li class="pill">GitHub Actions</li><li class="pill">Blue/green releases</li><li class="pill">Kibana log analysis</li><li class="pill">Micrometer / Prometheus</li><li class="pill">AWS</li><li class="pill">Heroku</li><li class="pill">Azure</li><li class="pill">Git</li>
+              <li class="pill">Docker</li><li class="pill">Kubernetes (OpenShift)</li><li class="pill">TeamCity</li><li class="pill">Jenkins</li><li class="pill">GitHub Actions</li><li class="pill">Blue/green releases</li><li class="pill">Kibana log analysis</li><li class="pill">Micrometer / Prometheus</li><li class="pill">OpenTelemetry (GenAI)</li><li class="pill">Grafana</li><li class="pill">AWS</li><li class="pill">Heroku</li><li class="pill">Azure</li><li class="pill">Git</li>
             </ul>
             <p class="evidence"><b>Where:</b> containerised services on OpenShift at Gallagher, monthly blue/green releases for Farmers Insurance, and CI on every public repository linked above.</p>
           </article>
@@ -719,7 +803,7 @@
               <h3>Security &amp; governance</h3>
             </div>
             <ul class="pills">
-              <li class="pill">Spring Security</li><li class="pill">OAuth 2.1 / JWT</li><li class="pill">Audience validation</li><li class="pill">Scoped tool access</li><li class="pill">Audit logging</li><li class="pill">Input validation</li><li class="pill">Regression testing</li><li class="pill">CyberArk</li><li class="pill">Ping / Active Directory</li><li class="pill">Snyk</li><li class="pill">SonarQube</li><li class="pill">JUnit</li>
+              <li class="pill">Spring Security</li><li class="pill">OAuth 2.1 / JWT</li><li class="pill">Audience validation</li><li class="pill">Scoped tool access</li><li class="pill">Hash-chained audit logs</li><li class="pill">OWASP LLM &amp; MCP Top 10</li><li class="pill">Field-level encryption</li><li class="pill">Input validation</li><li class="pill">Regression testing</li><li class="pill">CyberArk</li><li class="pill">Ping / Active Directory</li><li class="pill">Snyk</li><li class="pill">SonarQube</li><li class="pill">JUnit</li>
             </ul>
             <p class="evidence"><b>Where:</b> MCP tool security for both agents, code-quality gates on every team I've led, and a Post Baccalaureate Certificate in Cyber Security Studies.</p>
           </article>
@@ -883,7 +967,7 @@
 
   <footer>
     <div class="wrap">
-      <span>© 2026 Aditya Tripathi · Senior Software Engineer &amp; Tech Lead</span>
+      <span>© 2026 Aditya Tripathi · Senior Software Engineer &amp; Tech Lead · Updated December 2026</span>
       <span><a href="#top">Back to top ↑</a></span>
     </div>
   </footer>
@@ -960,6 +1044,135 @@
           if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showNode(node); }
         });
       });
+
+      // System design walkthroughs: tabs per system, each step explains itself.
+      var systems = [
+        { name: 'Java debugging agent', url: 'https://github.com/Adit12T/java-debugging-agent-demo',
+          lede: 'From a Java error in Kibana to a verified fix. The agent drafts, but tests and logs decide whether the fix counts.',
+          proof: 'eval 10/10 · tests fail before the fix and pass after',
+          steps: [
+            ['Collect', 'Kibana error', 'Pulls the error and its stack trace from Kibana logs.'],
+            ['Locate', 'Class and line', 'Traces the stack trace to the exact class and line, through the MCP source-lookup tool.'],
+            ['Diagnose', 'Root cause', 'Reads the code around the failing line and works out the root cause.'],
+            ['Fix', 'Recommend in IntelliJ', 'Recommends the fix inside IntelliJ IDEA Ultimate, where developers already work. A developer applies it.'],
+            ['Guard', 'Regression test', 'Writes a test that fails on the bug and passes after the fix, and confirms the failure is reproducible.', true],
+            ['Verify', 'Kibana re-check', 'Checks Kibana again to confirm the error no longer appears. Only then is the fix counted.', true]
+          ] },
+        { name: 'EDI reconciliation agent', url: 'https://github.com/Adit12T/edi-reconciliation-agent-demo',
+          lede: 'Compares EDI files for the same clients in two environments before a release, and explains every difference.',
+          proof: 'eval 10/10 · precision and recall 1.00',
+          steps: [
+            ['Scope', 'Client lists', 'Reads the client lists of both environments.'],
+            ['Match', 'Enabled in both', 'Keeps only clients enabled in both, so every comparison is like-for-like.'],
+            ['Collect', 'EDI per line of business', 'Pulls each client\'s EDI files for the chosen line of business.'],
+            ['Compare', 'Item by item', 'Parses the files and compares them item by item.'],
+            ['Report', 'Missing, duplicate, extra', 'Turns raw differences into a readable report, each item with a likely cause.'],
+            ['Decide', 'Release decision', 'Claude or any OpenAI-compatible model writes a release recommendation from the report.'],
+            ['Guard', 'Policy in code', 'Code checks the decision, so a model can never drop or downgrade a finding.', true]
+          ] },
+        { name: 'Spring Boot MCP server', url: 'https://github.com/Adit12T/spring-boot-mcp-server',
+          lede: 'One Spring Boot service that gives both agents safe, shared access to engineering tools through the Model Context Protocol.',
+          proof: '6 tools · 35 tests · 65-case eval suite gates every push',
+          steps: [
+            ['Connect', 'Agent over MCP', 'A Claude agent connects over MCP and asks for a tool. It never talks to the underlying systems directly.'],
+            ['Guard', 'OAuth 2.1 · JWT', 'Every request needs a signed token from the configured issuer; tokens for another service fail audience validation.', true],
+            ['Guard', 'Rate limit + audit', 'Each call is rate limited and written to an audit trail with a hash of its arguments.', true],
+            ['Scope', 'Scoped tool access', 'Each agent can call only the tools its scope allows: EDI compare, mapping and rule lookup, source search, log and doc lookup.'],
+            ['Guard', 'Human approval', 'For large refunds the agent can only ask. A person approves, and nobody can approve their own request.', true],
+            ['Observe', 'Metrics', 'Every call is timed and counted in Micrometer and Prometheus.']
+          ] },
+        { name: 'Exception Desk', url: 'https://github.com/Adit12T/claims-exception-agent',
+          lede: 'A forward-deployed agent for health-insurance claim exceptions. Rules do most of the work; a model only proposes, and code decides.',
+          proof: '20/20 labelled cases · 0 false automatic fixes · 55 tests',
+          steps: [
+            ['Intake', 'Partner X12 837', 'Reads messy partner files with the separators the ISA header declares. Broken claims are reported by segment and the rest keep going.'],
+            ['Triage', 'Rules first', 'Each claim is classified: missing NPI, invalid code, eligibility mismatch, duplicate or over limit. Clean claims open no case.'],
+            ['Guard', 'Input scan', 'Instruction-like text, hidden Unicode and look-alike characters are flagged before any model sees the case.', true],
+            ['Propose', 'Rules or LLM', 'A resolver proposes a fix and must cite evidence ids from reference data. Any bad model answer falls back to rules.'],
+            ['Guard', 'Policy in code', 'Every corrected value is re-checked in code: allowed fields, amount limit and confidence floor. The policy trusts no model.', true],
+            ['Decide', 'Auto or 2 people', 'Only verified, low-risk fixes apply automatically. Everything else needs a second person, who cannot be the submitter.'],
+            ['Prove', 'Audit chain', 'Every step is written to a SHA-256 hash chain; the verify endpoint names the first broken entry.']
+          ] },
+        { name: 'mcp-guard', url: 'https://github.com/Adit12T/mcp-guard',
+          lede: 'A security gateway between AI agents and an MCP server. It checks every message in both directions.',
+          proof: '38 tests · rug pull and poisoned tool blocked in CI',
+          steps: [
+            ['Identify', 'Client key + role', 'The agent key is checked against a SHA-256 hash, and the role limits which MCP methods the agent may use.', true],
+            ['Pin', 'Tool definitions', 'Reviewed tool definitions are pinned by hash. A tool that changes after review (a rug pull) is hidden and refused.', true],
+            ['Scan', 'Descriptions', 'Tool descriptions are scanned for hidden instructions to the model before any agent sees them.', true],
+            ['Check', 'Arguments', 'Call arguments are checked for size, deny patterns and schema, with a rate limit per client and tool.', true],
+            ['Forward', 'MCP server', 'The gateway calls the server with its own credential. It never passes the agent key through.'],
+            ['Mask', 'Results', 'Emails, SSNs, card numbers and phone numbers are masked in JSON and streamed results.', true],
+            ['Prove', 'Audit chain', 'Every allow and deny decision goes into a hash-chained audit log.']
+          ] },
+        { name: 'llm-gateway-otel', url: 'https://github.com/Adit12T/llm-gateway-otel',
+          lede: 'One OpenAI-compatible endpoint for many model providers, with fallbacks, budgets and full OpenTelemetry tracing.',
+          proof: '19 tests · Jaeger, Prometheus and Grafana stack checked in CI',
+          steps: [
+            ['Request', 'App calls alias', 'Applications ask for an alias such as "triage"; config maps it to an ordered list of provider and model targets.'],
+            ['Guard', 'Daily budget', 'Each client has a USD limit per day. Over the limit, the gateway returns 429 before any provider is called.', true],
+            ['Route', 'Provider A', 'The first target gets the call. Its span carries gen_ai.* attributes: model, tokens, finish reason.'],
+            ['Fallback', 'Provider B', 'On timeout, connection error or a retryable status, the next target is tried. Bad requests are returned at once.'],
+            ['Observe', 'Traces + metrics', 'Token usage, latency, cost and fallbacks go to Prometheus and Grafana; traces join the caller through traceparent.']
+          ] },
+        { name: 'Healthcare (hms-api)', url: 'https://github.com/AdityaT12/Healthcare',
+          lede: 'A hospital management API rebuilt from a 2015 JSP app, with safety and privacy rules in every clinical path.',
+          proof: '73 tests on H2 and MySQL · Docker Compose',
+          steps: [
+            ['Sign in', 'Staff JWT', 'Seven roles, 15-minute tokens and lockout after five failed sign-ins.'],
+            ['Guard', 'Care-team access', 'A doctor opens a chart only with an appointment or admission link. Break-the-glass gives 60 minutes of access with a reason, and an admin reviews it.', true],
+            ['Guard', 'Safety rules', 'NEWS2 early warning from vitals, drug-allergy and interaction checks, lab critical values and blood compatibility.', true],
+            ['Store', 'Encrypted fields', 'Sensitive patient fields are AES-256-GCM encrypted in the database.'],
+            ['Prove', 'Audit chain', 'Reads and writes go into a hash-chained log that an admin can verify for tampering.'],
+            ['Share', 'FHIR R4', 'Patient, Appointment, Observation, AllergyIntolerance and MedicationRequest for interoperability.']
+          ] }
+      ];
+      var tabsEl = document.getElementById('walk-tabs');
+      var stepsEl = document.getElementById('walk-steps');
+      var noteEl = document.getElementById('walk-note');
+      function showStep(step, button) {
+        stepsEl.querySelectorAll('.walk-step').forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+        noteEl.textContent = '';
+        var title = document.createElement('b');
+        title.textContent = step[1];
+        noteEl.appendChild(title);
+        noteEl.appendChild(document.createTextNode(step[2]));
+      }
+      function showSystem(index) {
+        var sys = systems[index];
+        tabsEl.querySelectorAll('.walk-tab').forEach(function (t, i) { t.setAttribute('aria-selected', String(i === index)); });
+        document.getElementById('walk-lede').textContent = sys.lede;
+        document.getElementById('walk-proof').textContent = sys.proof;
+        document.getElementById('walk-link').href = sys.url;
+        stepsEl.textContent = '';
+        sys.steps.forEach(function (step, i) {
+          var li = document.createElement('li');
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'walk-step' + (step[3] ? ' guard' : '');
+          var label = document.createElement('small');
+          label.textContent = (i + 1) + ' · ' + step[0];
+          b.appendChild(label);
+          b.appendChild(document.createTextNode(step[1]));
+          b.addEventListener('click', function () { showStep(step, b); });
+          b.addEventListener('pointerenter', function () { showStep(step, b); });
+          li.appendChild(b);
+          stepsEl.appendChild(li);
+        });
+        showStep(sys.steps[0], stepsEl.querySelector('.walk-step'));
+      }
+      if (tabsEl) {
+        systems.forEach(function (sys, i) {
+          var t = document.createElement('button');
+          t.type = 'button';
+          t.className = 'walk-tab';
+          t.setAttribute('role', 'tab');
+          t.textContent = sys.name;
+          t.addEventListener('click', function () { showSystem(i); });
+          tabsEl.appendChild(t);
+        });
+        showSystem(0);
+      }
 
       // Copy button with toast confirmation.
       var toast = document.getElementById('toast');
