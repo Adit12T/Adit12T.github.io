@@ -3,16 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GBA7IN7YMTvBtbgJ5saHAjXy6hzNTw9K1EWBYiLyQ/8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5h9cCulCKnggbQn3YdQ8p8Rg/pvBwbmXagkwnLy6nVA=' 'sha256-Yu8gJF20IASiMiSCBC5WqOdywSRmeF3KkdpxAJ4GeKk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Aditya Tripathi – Senior Software Engineer &amp; Tech Lead</title>
   <meta name="description" content="Senior Software Engineer and Tech Lead with 9+ years in Java and Spring Boot. I design backend systems, lead engineering teams, and build AI agents and MCP servers.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://adit12t.github.io/">
   <meta property="og:title" content="Aditya Tripathi – Senior Software Engineer &amp; Tech Lead">
-  <meta property="og:description" content="Backend architecture, AI agent tooling and team leadership. Java, Spring Boot, MCP servers, Claude agents.">
+  <meta property="og:description" content="9+ years in Java and Spring Boot. AI agents, MCP servers and LLM platforms, and the leadership to ship them.">
+  <meta property="og:site_name" content="Aditya Tripathi">
+  <meta property="og:image" content="https://adit12t.github.io/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aditya Tripathi, Senior Software Engineer and Tech Lead: Java, Spring Boot, AI agents and MCP servers">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aditya Tripathi – Senior Software Engineer &amp; Tech Lead">
+  <meta name="twitter:description" content="9+ years in Java and Spring Boot. AI agents, MCP servers and LLM platforms, and the leadership to ship them.">
+  <meta name="twitter:image" content="https://adit12t.github.io/og-image.png">
+  <meta name="twitter:image:alt" content="Aditya Tripathi, Senior Software Engineer and Tech Lead">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://adit12t.github.io/","dateModified":"2026-12-15","mainEntity":{"@type":"Person","name":"Aditya Tripathi","jobTitle":"Senior Software Engineer & Tech Lead","url":"https://adit12t.github.io/","image":"https://adit12t.github.io/og-image.png","sameAs":["https://www.linkedin.com/in/aditya12t","https://github.com/Adit12T"],"alumniOf":{"@type":"CollegeOrUniversity","name":"University of South Carolina"},"knowsAbout":["Java","Spring Boot","Microservices","AI agents","Model Context Protocol (MCP)","LLM platforms","OpenTelemetry","EDI","HL7 FHIR","Technical leadership"]}}</script>
   <meta name="theme-color" content="#090A0F">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
   <link rel="canonical" href="https://adit12t.github.io/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090A0F'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='700' fill='%23818CF8' text-anchor='middle'%3EAT%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,8 +35,8 @@
       --bg:#090A0F;
       --surface:#12141D;
       --surface-2:#171A26;
-      --line:rgba(255,255,255,.08);
-      --line-strong:rgba(255,255,255,.16);
+      --line:rgb(var(--ink) / .08);
+      --line-strong:rgb(var(--ink) / .16);
       --text:#E8EAF0;
       --muted:#9BA1B3;
       --faint:#8A90A6;
@@ -36,6 +48,31 @@
       --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
       --max:1180px;
       --radius:16px;
+      --ink:255 255 255;          /* overlay tint channel */
+      --panel:18 20 29;           /* card glass channel */
+      --base:9 10 15;             /* header glass channel */
+      --chip-ink:#C7D2FE;
+      color-scheme:dark;
+    }
+    /* Light theme: follows the OS by default; the header toggle can override it. */
+    :root[data-theme="light"]{
+      --bg:#F6F7FB;
+      --surface:#FFFFFF;
+      --surface-2:#EEF0F7;
+      --ink:15 23 42;
+      --panel:255 255 255;
+      --base:246 247 251;
+      --line:rgb(15 23 42 / .10);
+      --line-strong:rgb(15 23 42 / .20);
+      --text:#0F172A;
+      --muted:#475569;
+      --faint:#5B6478;
+      --indigo:#4F46E5;
+      --cyan:#0E7490;
+      --emerald:#047857;
+      --chip-ink:#3730A3;
+      --grad:linear-gradient(120deg,#4F46E5 0%,#0E7490 100%);
+      color-scheme:light;
     }
     *,*::before,*::after{box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
@@ -54,7 +91,7 @@
     /* Ambient background: grid, noise and glows */
     .backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
     .backdrop::before{content:"";position:absolute;inset:0;
-      background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+      background-image:linear-gradient(rgb(var(--ink) / .035) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--ink) / .035) 1px,transparent 1px);
       background-size:56px 56px;
       -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);
       mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%)}
@@ -66,7 +103,7 @@
 
     /* Header */
     header.site{position:sticky;top:0;z-index:50;border-bottom:1px solid transparent;transition:background .25s,border-color .25s}
-    header.site.scrolled{background:rgba(9,10,15,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom-color:var(--line)}
+    header.site.scrolled{background:rgb(var(--base) / .72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom-color:var(--line)}
     .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:68px}
     .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;font-weight:600;letter-spacing:-.02em}
     .brand .mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;border:1px solid var(--line-strong);
@@ -82,11 +119,11 @@
     .btn svg{flex:none}
     .btn-primary{color:#0A0B12;background:var(--grad);box-shadow:0 0 0 1px rgba(129,140,248,.35),0 10px 32px -10px rgba(99,102,241,.75)}
     .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(129,140,248,.5),0 16px 40px -10px rgba(99,102,241,.95)}
-    .btn-glass{color:var(--text);background:rgba(255,255,255,.04);border-color:var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-    .btn-glass:hover{transform:translateY(-2px);border-color:var(--line-strong);background:rgba(255,255,255,.07)}
+    .btn-glass{color:var(--text);background:rgb(var(--ink) / .04);border-color:var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+    .btn-glass:hover{transform:translateY(-2px);border-color:var(--line-strong);background:rgb(var(--ink) / .07)}
     .btn-sm{padding:.5rem .9rem;font-size:.86rem;border-radius:10px}
     .icon-btn{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);
-      background:rgba(255,255,255,.03);color:var(--muted);text-decoration:none;transition:color .2s,border-color .2s,transform .2s}
+      background:rgb(var(--ink) / .03);color:var(--muted);text-decoration:none;transition:color .2s,border-color .2s,transform .2s}
     .icon-btn:hover,.icon-btn:focus-visible{color:var(--text);border-color:var(--line-strong);transform:translateY(-2px)}
     .icon-btn::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);
       padding:.3rem .55rem;border-radius:7px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);
@@ -108,19 +145,19 @@
     .cta{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:2rem}
 
     /* Hero architecture graph */
-    .graph{position:relative;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgba(18,20,29,.82),rgba(18,20,29,.5));
+    .graph{position:relative;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgb(var(--panel) / .82),rgb(var(--panel) / .5));
       -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 30px 80px -40px rgba(0,0,0,.9);overflow:hidden}
     .graph-bar{display:flex;align-items:center;gap:.5rem;padding:.75rem 1rem;border-bottom:1px solid var(--line);color:var(--faint);font:500 .74rem var(--mono)}
-    .graph-bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.14)}
+    .graph-bar i{width:9px;height:9px;border-radius:50%;background:rgb(var(--ink) / .14)}
     .graph-bar span{margin-left:.4rem}
     .graph svg{display:block;width:100%;height:auto;padding:.5rem}
-    .node rect{fill:#151824;stroke:rgba(255,255,255,.14);stroke-width:1;transition:stroke .2s,fill .2s}
+    .node rect{fill:#151824;stroke:rgb(var(--ink) / .14);stroke-width:1;transition:stroke .2s,fill .2s}
     .node text{fill:var(--text);font:600 14.5px var(--sans)}
     .node text.sub{fill:var(--muted);font:400 11px var(--mono)}
     .node{cursor:pointer;outline:none}
     .node:hover rect,.node:focus-visible rect,.node.active rect{stroke:var(--cyan);fill:#182033}
     .node.core rect{stroke:rgba(129,140,248,.6);fill:#191B30}
-    .edge{fill:none;stroke:rgba(255,255,255,.18);stroke-width:1.2}
+    .edge{fill:none;stroke:rgb(var(--ink) / .18);stroke-width:1.2}
     .flow{fill:none;stroke:url(#flowGrad);stroke-width:1.6;stroke-dasharray:5 9;animation:flow 1.6s linear infinite}
     @keyframes flow{to{stroke-dashoffset:-28}}
     .graph-caption{min-height:5.4rem;padding:.9rem 1.1rem 1.1rem;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
@@ -128,7 +165,7 @@
 
     /* Metrics bar */
     .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--radius);
-      background:rgba(18,20,29,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);overflow:hidden}
+      background:rgb(var(--panel) / .6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);overflow:hidden}
     .metric{padding:1.5rem 1.6rem;border-left:1px solid var(--line)}
     .metric:first-child{border-left:0}
     .metric .num{font:500 2rem/1.1 var(--mono);letter-spacing:-.04em;color:var(--text)}
@@ -154,8 +191,8 @@
     .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.1rem;margin-top:2.6rem}
     .b-4{grid-column:span 4}.b-2{grid-column:span 2}.b-3{grid-column:span 3}.b-6{grid-column:span 6}
     .tagline{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;color:var(--faint);font:500 .74rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
-    .chip{padding:.18rem .5rem;border-radius:6px;border:1px solid rgba(129,140,248,.35);background:rgba(129,140,248,.1);color:#C7D2FE;letter-spacing:.04em}
-    .chip.muted{border-color:var(--line);background:rgba(255,255,255,.03);color:var(--muted)}
+    .chip{padding:.18rem .5rem;border-radius:6px;border:1px solid rgba(129,140,248,.35);background:rgba(129,140,248,.1);color:var(--chip-ink);letter-spacing:.04em}
+    .chip.muted{border-color:var(--line);background:rgb(var(--ink) / .03);color:var(--muted)}
     .card h3{margin-top:.9rem;font-size:1.3rem}
     .flagship h3{font-size:1.6rem}
     .card .summary{margin-top:.6rem;color:var(--muted)}
@@ -167,7 +204,7 @@
     .stack-block{margin-top:1.3rem}
     /* System design walkthroughs */
     .walk-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
-    .walk-tab{padding:.5rem .9rem;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);
+    .walk-tab{padding:.5rem .9rem;border-radius:10px;border:1px solid var(--line);background:rgb(var(--ink) / .03);color:var(--muted);
       font:500 .8rem var(--mono);cursor:pointer;transition:border-color .2s,color .2s,background .2s}
     .walk-tab:hover{color:var(--text);border-color:var(--line-strong)}
     .walk-tab[aria-selected="true"]{color:var(--text);border-color:rgba(129,140,248,.6);background:rgba(129,140,248,.12)}
@@ -176,7 +213,7 @@
     .walk-steps{list-style:none;margin:1.3rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;counter-reset:step}
     .walk-steps li{position:relative}
     .walk-steps li:not(:last-child)::after{content:"→";position:absolute;right:-.62rem;top:50%;transform:translateY(-50%);color:var(--cyan);font:500 .9rem var(--mono)}
-    .walk-step{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-start;text-align:left;padding:.8rem .85rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.025);
+    .walk-step{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-start;text-align:left;padding:.8rem .85rem;border-radius:12px;border:1px solid var(--line);background:rgb(var(--ink) / .025);
       color:var(--text);font:500 .86rem var(--sans);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
     .walk-step small{display:block;margin-bottom:.3rem;color:var(--faint);font:500 .68rem var(--mono);letter-spacing:.08em}
     .walk-step:hover{border-color:var(--line-strong);transform:translateY(-2px)}
@@ -184,15 +221,19 @@
     .walk-step.guard small{color:#FCA5A5}
     .walk-note{margin-top:1rem;padding:.9rem 1rem;border-left:3px solid var(--cyan);border-radius:0 10px 10px 0;background:rgba(34,211,238,.05);min-height:3.2em}
     .walk-note b{display:block;margin-bottom:.2rem}
+    .walk-text{margin-top:1rem;color:var(--muted);font-size:.92rem}
+    .walk-text summary{cursor:pointer;color:var(--text);font:500 .82rem var(--mono)}
+    .walk-text ol{margin:.6rem 0 0 1.2rem;padding:0;list-style:decimal;display:grid;gap:.35rem}
+    .walk-text b{color:var(--text);font-weight:600}
     .walk-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;margin-top:1rem;color:var(--muted);font-size:.88rem}
     @media (max-width:640px){.walk-steps{grid-template-columns:1fr}.walk-steps li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-.95rem;transform:translateX(-50%)}}
     @media (prefers-reduced-motion:reduce){.walk-step{transition:none}.walk-step:hover{transform:none}}
     .flowline{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:1.4rem;padding:.75rem .9rem;border:1px dashed var(--line-strong);
-      border-radius:12px;background:rgba(255,255,255,.02);font:500 .74rem var(--mono);color:var(--text)}
+      border-radius:12px;background:rgb(var(--ink) / .02);font:500 .74rem var(--mono);color:var(--text)}
     .flowline span{white-space:nowrap}
     .flowline i{font-style:normal;color:var(--cyan)}
     .pills{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.2rem}
-    .pill{padding:.24rem .6rem;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);font:400 .74rem var(--mono)}
+    .pill{padding:.24rem .6rem;border-radius:7px;border:1px solid var(--line);background:rgb(var(--ink) / .03);color:var(--muted);font:400 .74rem var(--mono)}
     .card-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-top:auto;padding-top:1.4rem}
     .proof{color:var(--faint);font:400 .74rem var(--mono)}
     .link{display:inline-flex;align-items:center;gap:.4rem;color:var(--text);font-weight:600;font-size:.92rem;text-decoration:none;
@@ -210,7 +251,7 @@
     /* Timeline */
     .timeline{position:relative;margin-top:2.8rem;padding-left:2.2rem}
     .timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;
-      background:linear-gradient(180deg,var(--indigo),rgba(34,211,238,.5) 45%,rgba(255,255,255,.08))}
+      background:linear-gradient(180deg,var(--indigo),rgba(34,211,238,.5) 45%,rgb(var(--ink) / .08))}
     .role{position:relative;padding-bottom:1.5rem}
     .role:last-child{padding-bottom:0}
     .role::before{content:"";position:absolute;left:-2.2rem;top:1.75rem;width:15px;height:15px;border-radius:50%;
@@ -252,7 +293,7 @@
 
     /* Toast */
     .toast{position:fixed;left:50%;bottom:28px;z-index:80;display:flex;align-items:center;gap:.6rem;padding:.7rem 1.1rem;border-radius:12px;
-      border:1px solid rgba(52,211,153,.35);background:rgba(18,20,29,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+      border:1px solid rgba(52,211,153,.35);background:rgb(var(--panel) / .92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
       color:var(--text);font:500 .9rem var(--sans);box-shadow:0 18px 50px -18px rgba(0,0,0,.9);
       opacity:0;transform:translate(-50%,16px);pointer-events:none;transition:opacity .25s,transform .25s}
     .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -296,12 +337,29 @@
       .js .reveal{opacity:1;transform:none}
     }
     .repo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-top:2rem}
-    .repo{display:flex;flex-direction:column;gap:.6rem;padding:1.25rem;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02)}
+    .repo{display:flex;flex-direction:column;gap:.6rem;padding:1.25rem;border:1px solid var(--line);border-radius:16px;background:rgb(var(--ink) / .02)}
     .repo h3{font-size:1.05rem;margin:0}
     .repo p{margin:0;color:var(--muted);font-size:.93rem}
     .repo .pills{margin-top:auto}
     .repo-links{display:flex;gap:1rem;flex-wrap:wrap}
+    /* Light theme fine-tuning for colours that are not tokens */
+    :root[data-theme="light"] .node rect{fill:#FFFFFF}
+    :root[data-theme="light"] .node:hover rect,:root[data-theme="light"] .node:focus-visible rect,:root[data-theme="light"] .node.active rect{fill:#ECFEFF}
+    :root[data-theme="light"] .node.core rect{fill:#EEF2FF;stroke:rgba(79,70,229,.6)}
+    :root[data-theme="light"] .btn-primary{color:#FFFFFF}
+    :root[data-theme="light"] .walk-step.guard small{color:#B91C1C}
+    :root[data-theme="light"] .badge{color:#065F46;border-color:rgba(4,120,87,.35);background:rgba(4,120,87,.08)}
+    :root[data-theme="light"] .glow{opacity:.35}
+    :root[data-theme="light"] .graph,:root[data-theme="light"] .card:hover{box-shadow:0 24px 60px -36px rgba(15,23,42,.35)}
+    :root[data-theme="light"] .chip{border-color:rgba(79,70,229,.35);background:rgba(79,70,229,.08)}
+    .theme-toggle{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);
+      background:rgb(var(--ink) / .03);color:var(--text);cursor:pointer;font:500 1rem var(--sans)}
+    .theme-toggle:hover{border-color:var(--line-strong)}
+    .theme-toggle .sun{display:none}
+    :root[data-theme="light"] .theme-toggle .sun{display:inline}
+    :root[data-theme="light"] .theme-toggle .moon{display:none}
   </style>
+  <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)})();</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -318,6 +376,7 @@
         <li><a href="#capabilities">Capabilities</a></li>
         <li><a href="#career">Career</a></li>
         <li><a href="#about">About</a></li>
+        <li class="keep"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button></li>
         <li class="keep"><a class="btn btn-glass btn-sm" href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -350,6 +409,7 @@
         <div class="graph-bar" aria-hidden="true"><i></i><i></i><i></i><span>architecture / mcp-tool-call</span></div>
         <svg viewBox="0 0 520 392" role="group" aria-labelledby="graph-title">
           <title id="graph-title">How an AI agent's tool call flows through the MCP server I built</title>
+          <desc>An agent calls the MCP server. The request passes OAuth 2.1 checks, rate limits and audit logging, then reaches one scoped tool. Select a box to read what it does.</desc>
           <defs>
             <linearGradient id="flowGrad" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0" stop-color="#818CF8"/><stop offset="1" stop-color="#22D3EE"/>
@@ -561,10 +621,11 @@
         <h2 id="design-title" class="reveal">How my systems work, step by step</h2>
         <p class="section-intro reveal">The design behind each project, as a diagram you can explore. Pick a system, then select a step. Red labels mark the safety controls: the places where a model, a client or a bad input is stopped.</p>
         <div class="walk-tabs reveal" role="tablist" aria-label="Systems" id="walk-tabs"></div>
-        <article class="card walk reveal" id="walk" aria-live="polite">
+        <article class="card walk reveal" id="walk" role="tabpanel" tabindex="-1">
           <p class="walk-lede" id="walk-lede"></p>
           <ol class="walk-steps" id="walk-steps"></ol>
-          <div class="walk-note" id="walk-note"></div>
+          <div class="walk-note" id="walk-note" aria-live="polite"></div>
+          <details class="walk-text"><summary>Read all steps as text</summary><ol id="walk-text"></ol></details>
           <div class="walk-foot"><span id="walk-proof"></span><a class="link" id="walk-link" href="#" rel="noopener">View the code on GitHub →</a></div>
         </article>
       </div>
@@ -632,6 +693,15 @@
             <div class="flowline" aria-label="How it works"><span>App</span><i>→</i><span>Alias route</span><i>→</i><span>Budget check</span><i>→</i><span>Provider A</span><i>→</i><span>Fallback B</span><i>→</i><span>OTel traces + metrics</span></div>
             <ul class="pills" aria-label="Tech stack"><li class="pill">Python</li><li class="pill">OpenTelemetry</li><li class="pill">Prometheus</li><li class="pill">Grafana</li><li class="pill">Jaeger</li></ul>
             <div class="repo-links"><a class="link" href="https://github.com/Adit12T/llm-gateway-otel" rel="noopener">Code →</a></div>
+          </article>
+          <article class="repo">
+            <p class="tagline"><span class="chip">New · Dec 2026</span>Multi-agent · Orchestration</p>
+            <h3>multi-agent-orchestrator</h3>
+            <p>A durable multi-agent orchestrator. It decides whether a goal needs more than one agent, plans the work as a DAG, runs independent steps in parallel, verifies every result, stops for a person when a step is dangerous, and resumes after a crash without repeating finished work. It talks to agents over A2A and to tools over MCP.</p>
+            <p><strong>Results:</strong> 73 tests · crash-and-resume with no repeated side effects · Rule-of-Two approval gate · signed Agent Cards · Docker sandbox for generated code.</p>
+            <div class="flowline" aria-label="How it works"><span>Goal</span><i>→</i><span>Route</span><i>→</i><span>DAG plan</span><i>→</i><span>Parallel agents</span><i>→</i><span>Verify</span><i>→</i><span>Approval gate</span><i>→</i><span>Answer + audit</span></div>
+            <ul class="pills" aria-label="Tech stack"><li class="pill">Python</li><li class="pill">A2A v1.0</li><li class="pill">MCP</li><li class="pill">OpenTelemetry</li><li class="pill">PostgreSQL</li><li class="pill">Docker</li></ul>
+            <div class="repo-links"><a class="link" href="https://github.com/Adit12T/multi-agent-orchestrator" rel="noopener">Code →</a></div>
           </article>
         </div>
       </div>
@@ -983,6 +1053,25 @@
       root.classList.add('js');
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+      // Theme toggle: follows the OS until the visitor picks a theme.
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        if (themeMeta) { themeMeta.setAttribute('content', theme === 'light' ? '#F6F7FB' : '#090A0F'); }
+        if (themeBtn) {
+          themeBtn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+        }
+      }
+      applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          applyTheme(next);
+          try { localStorage.setItem('theme', next); } catch (e) { /* storage blocked: theme lasts for this visit */ }
+        });
+      }
+
       // Header gains a glass background once the page is scrolled.
       var header = document.getElementById('site-header');
       function onScroll() { header.classList.toggle('scrolled', window.scrollY > 12); }
@@ -1125,13 +1214,28 @@
             ['Store', 'Encrypted fields', 'Sensitive patient fields are AES-256-GCM encrypted in the database.'],
             ['Prove', 'Audit chain', 'Reads and writes go into a hash-chained log that an admin can verify for tampering.'],
             ['Share', 'FHIR R4', 'Patient, Appointment, Observation, AllergyIntolerance and MedicationRequest for interoperability.']
+          ] },
+        { name: 'multi-agent-orchestrator', url: 'https://github.com/Adit12T/multi-agent-orchestrator',
+          lede: 'A durable orchestrator that plans multi-agent work, runs it in parallel, checks every result and survives crashes.',
+          proof: '73 tests · SIGKILL crash-and-resume test · A2A and MCP interop in CI',
+          steps: [
+            ['Route', 'Single or multi-agent', 'A router decides whether the goal needs one agent or several, and how hard it is. Multi-agent runs help only on parallel work.'],
+            ['Plan', 'DAG of tasks', 'The planner writes typed tasks with success criteria and dependencies. Unknown workers or cycles are repaired once, else one worker does it.'],
+            ['Run', 'Parallel agents', 'Independent steps run at the same time over A2A, MCP or a Docker sandbox, inside global and per-worker limits.'],
+            ['Guard', 'Verify every step', 'Rule checks, then a judge against the success criteria. A rejected step gets one retry with the feedback.', true],
+            ['Guard', 'Rule of Two', 'A step with untrusted input, private data and an external action waits for a person to approve.', true],
+            ['Resume', 'Durable event log', 'After a crash, finished steps are not repeated; idempotency keys stop repeated side effects.'],
+            ['Prove', 'Audit + traces', 'An HMAC hash-chained event log, and one OpenTelemetry trace from the goal to every model call.']
           ] }
       ];
       var tabsEl = document.getElementById('walk-tabs');
       var stepsEl = document.getElementById('walk-steps');
       var noteEl = document.getElementById('walk-note');
       function showStep(step, button) {
-        stepsEl.querySelectorAll('.walk-step').forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+        stepsEl.querySelectorAll('.walk-step').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b === button));
+          if (b === button) { b.setAttribute('aria-current', 'step'); } else { b.removeAttribute('aria-current'); }
+        });
         noteEl.textContent = '';
         var title = document.createElement('b');
         title.textContent = step[1];
@@ -1140,7 +1244,21 @@
       }
       function showSystem(index) {
         var sys = systems[index];
-        tabsEl.querySelectorAll('.walk-tab').forEach(function (t, i) { t.setAttribute('aria-selected', String(i === index)); });
+        tabsEl.querySelectorAll('.walk-tab').forEach(function (t, i) {
+          t.setAttribute('aria-selected', String(i === index));
+          t.tabIndex = i === index ? 0 : -1;
+        });
+        document.getElementById('walk').setAttribute('aria-labelledby', 'walk-tab-' + index);
+        var textList = document.getElementById('walk-text');
+        textList.textContent = '';
+        sys.steps.forEach(function (step) {
+          var li = document.createElement('li');
+          var b = document.createElement('b');
+          b.textContent = step[1] + (step[3] ? ' (safety control): ' : ': ');
+          li.appendChild(b);
+          li.appendChild(document.createTextNode(step[2]));
+          textList.appendChild(li);
+        });
         document.getElementById('walk-lede').textContent = sys.lede;
         document.getElementById('walk-proof').textContent = sys.proof;
         document.getElementById('walk-link').href = sys.url;
@@ -1167,11 +1285,29 @@
           t.type = 'button';
           t.className = 'walk-tab';
           t.setAttribute('role', 'tab');
+          t.id = 'walk-tab-' + i;
+          t.setAttribute('aria-controls', 'walk');
           t.textContent = sys.name;
           t.addEventListener('click', function () { showSystem(i); });
           tabsEl.appendChild(t);
         });
         showSystem(0);
+        // Arrow keys move between tabs and between steps (WAI-ARIA tabs pattern).
+        function arrowNav(container, selector, onMove) {
+          container.addEventListener('keydown', function (e) {
+            var keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+            if (!(e.key in keys) && e.key !== 'Home' && e.key !== 'End') { return; }
+            var items = Array.prototype.slice.call(container.querySelectorAll(selector));
+            var i = items.indexOf(document.activeElement);
+            if (i < 0) { return; }
+            e.preventDefault();
+            var n = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (i + keys[e.key] + items.length) % items.length;
+            items[n].focus();
+            onMove(n, items[n]);
+          });
+        }
+        arrowNav(tabsEl, '.walk-tab', function (n) { showSystem(n); tabsEl.querySelectorAll('.walk-tab')[n].focus(); });
+        arrowNav(stepsEl, '.walk-step', function (n, btn) { btn.click(); });
       }
 
       // Copy button with toast confirmation.
