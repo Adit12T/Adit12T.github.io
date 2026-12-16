@@ -637,8 +637,26 @@
       <div class="wrap">
         <p class="kicker">AI engineering</p>
         <h2 id="ai-title">Agents, guardrails, LLM platform and the evaluator that tests them</h2>
-        <p class="section-intro">Built in the open with Apache-2.0 licenses. Every repo runs its tests in CI, and one evaluator gates the agents on each push.</p>
+        <p class="section-intro">Built in the open with permissive licenses (Apache-2.0 or MIT). Every repo runs its tests in CI, and one evaluator gates the agents on each push.</p>
         <div class="repo-grid">
+          <article class="repo">
+            <p class="tagline"><span class="chip">New · Dec 2026</span>Operations · Procure-to-pay</p>
+            <h3>Receive-to-Pay Agent</h3>
+            <p>Checks every supplier invoice against what was ordered, what arrived and what passed incoming inspection (2-, 3- and 4-way match). An LLM only extracts fields and explains; deterministic rules decide. Clean invoices clear with no touch, critical parts need a Certificate of Conformance for the received lot, and people work the exceptions with an audit trail.</p>
+            <p><strong>Results:</strong> 209 synthetic invoices · 0 % false auto-approve · 13 reason codes · fact-guarded dispute drafts that are never sent automatically · 22 tests.</p>
+            <div class="flowline" aria-label="How it works"><span>Supplier PDF</span><i>→</i><span>Extract + validate</span><i>→</i><span>PO · receipt · inspection · CoC</span><i>→</i><span>PASS / HOLD / BLOCK</span><i>→</i><span>Exception queue</span><i>→</i><span>Audit log</span></div>
+            <ul class="pills" aria-label="Tech stack"><li class="pill">Python</li><li class="pill">Pydantic</li><li class="pill">Ollama structured output</li><li class="pill">Streamlit</li><li class="pill">SQLite</li></ul>
+            <div class="repo-links"><a class="link" href="https://github.com/Adit12T/receive-to-pay" rel="noopener">Code →</a></div>
+          </article>
+          <article class="repo">
+            <p class="tagline"><span class="chip">New · Dec 2026</span>Operations · Manufacturing ramp</p>
+            <h3>Ramp Control Tower</h3>
+            <p>A one-page view of a hardware ramp: month-end build forecast, first-pass and rolled throughput yield, NCR aging, supplier OTIF against the original promise and the confirmed date, shortages inside lead time, and a late-PO early warning. Questions in plain English become read-only SQL behind six guardrail layers, and an MCP server gives agents the same data.</p>
+            <p><strong>Results:</strong> 24/24 SQL red-team attacks blocked · 30/30 gold queries allowed · late-PO backtest AUC 0.80 · 19 tests.</p>
+            <div class="flowline" aria-label="How it works"><span>Plan · builds · tests · POs</span><i>→</i><span>KPIs</span><i>→</i><span>Ranked ramp risks</span><i>→</i><span>Ask the data</span><i>→</i><span>SQL guardrails</span><i>→</i><span>MCP tools</span></div>
+            <ul class="pills" aria-label="Tech stack"><li class="pill">Python</li><li class="pill">Streamlit</li><li class="pill">Plotly</li><li class="pill">sqlglot</li><li class="pill">MCP</li></ul>
+            <div class="repo-links"><a class="link" href="https://github.com/Adit12T/ramp-control-tower" rel="noopener">Code →</a></div>
+          </article>
           <article class="repo">
             <p class="tagline">Evaluation · CI quality gate</p>
             <h3>ai-eval</h3>
