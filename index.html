@@ -372,6 +372,7 @@
         <li><a href="#work">Projects</a></li>
         <li><a href="#design">System design</a></li>
         <li><a href="#ai-projects">AI projects</a></li>
+        <li><a href="#aws-projects">AWS</a></li>
         <li><a href="#open-source">Open source</a></li>
         <li><a href="#capabilities">Capabilities</a></li>
         <li><a href="#career">Career</a></li>
@@ -726,6 +727,43 @@
       </div>
     </section>
 
+    <section id="aws-projects" aria-labelledby="aws-title">
+      <div class="wrap">
+        <p class="kicker">Cloud on AWS</p>
+        <h2 id="aws-title">Highly available, serverless and monitored: AWS infrastructure as code</h2>
+        <p class="section-intro">Each stack is code (AWS CDK in Java, AWS SAM or Terraform), runs its checks in CI, and keeps secrets out of the repository. Every README has step-by-step deploy and test procedures.</p>
+        <div class="repo-grid">
+          <article class="repo">
+            <p class="tagline"><span class="chip">New · Dec 2026</span>AWS · High availability</p>
+            <h3>HA Web App: EC2 + ALB + Auto Scaling</h3>
+            <p>A Spring Boot web app spread across two Availability Zones behind an Application Load Balancer. The Auto Scaling group keeps at least two instances, replaces any that fail the load-balancer health check, scales on CPU and requests per instance, and rolls out new versions one instance at a time. The whole stack, network included, is AWS CDK written in Java.</p>
+            <p><strong>Design:</strong> 2 AZs with a NAT gateway in each · 2 to 6 instances · graceful shutdown and connection draining · no public IPs, no SSH (Session Manager only) · IMDSv2 required · encrypted EBS · optional HTTPS with HTTP→HTTPS redirect.</p>
+            <div class="flowline" aria-label="How it works"><span>Internet</span><i>→</i><span>ALB (2 AZs)</span><i>→</i><span>Health check</span><i>→</i><span>Auto Scaling group</span><i>→</i><span>Spring Boot on EC2</span><i>→</i><span>NAT per AZ</span></div>
+            <ul class="pills" aria-label="Tech stack"><li class="pill">Java 21</li><li class="pill">Spring Boot 4</li><li class="pill">AWS CDK (Java)</li><li class="pill">EC2</li><li class="pill">ALB</li><li class="pill">Auto Scaling</li></ul>
+            <div class="repo-links"><a class="link" href="https://github.com/Adit12T/highly-available-web-app" rel="noopener">Code →</a></div>
+          </article>
+          <article class="repo">
+            <p class="tagline"><span class="chip">New · Dec 2026</span>AWS · Monitoring and alerting</p>
+            <h3>central-monitoring: CloudWatch + SNS</h3>
+            <p>One place for alarms, logs and alerts for the HA web app. Alarms route to critical and warning SNS topics encrypted with a customer-managed KMS key. A composite alarm turns "no healthy hosts" or a high error rate into a single page, and an EventBridge rule reports failed instance launches. One dashboard shows alarm state, traffic, latency, host health and the latest errors.</p>
+            <p><strong>Design:</strong> 5xx alarm on error rate, not raw count · alarms need 3 bad minutes out of 5 · app ERROR lines turned into a metric · plan-level tests with a mocked AWS provider run in CI.</p>
+            <div class="flowline" aria-label="How it works"><span>ALB · ASG · EC2 · logs</span><i>→</i><span>CloudWatch alarms</span><i>→</i><span>SERVICE-DOWN composite</span><i>→</i><span>SNS critical / warning</span><i>→</i><span>Email</span></div>
+            <ul class="pills" aria-label="Tech stack"><li class="pill">Terraform</li><li class="pill">CloudWatch</li><li class="pill">SNS</li><li class="pill">EventBridge</li><li class="pill">KMS</li><li class="pill">GitHub Actions</li></ul>
+            <div class="repo-links"><a class="link" href="https://github.com/Adit12T/central-monitoring" rel="noopener">Code →</a></div>
+          </article>
+          <article class="repo">
+            <p class="tagline"><span class="chip">New · Dec 2026</span>AWS · Serverless</p>
+            <h3>Items API: API Gateway + Lambda + DynamoDB</h3>
+            <p>A serverless REST API for create, read, update, delete and list. A Java 21 Lambda function with SnapStart validates every request and stores items in DynamoDB through the Enhanced Client. AWS SAM deploys the table, API, function and a least-privilege IAM policy together.</p>
+            <p><strong>Design:</strong> API key on every route · usage plan of 10 requests per second and 10,000 per day · server-set IDs and timestamps · encryption at rest and point-in-time recovery · storage behind an interface so tests use an in-memory fake.</p>
+            <div class="flowline" aria-label="How it works"><span>Client + API key</span><i>→</i><span>API Gateway</span><i>→</i><span>Throttle</span><i>→</i><span>Lambda (SnapStart)</span><i>→</i><span>Validate</span><i>→</i><span>DynamoDB</span></div>
+            <ul class="pills" aria-label="Tech stack"><li class="pill">Java 21</li><li class="pill">AWS Lambda</li><li class="pill">API Gateway</li><li class="pill">DynamoDB</li><li class="pill">AWS SAM</li></ul>
+            <div class="repo-links"><a class="link" href="https://github.com/Adit12T/items-api" rel="noopener">Code →</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="open-source" aria-labelledby="oss-title">
       <div class="wrap">
         <p class="kicker">Open source</p>
@@ -881,9 +919,9 @@
               <h3>Cloud, DevOps &amp; observability</h3>
             </div>
             <ul class="pills">
-              <li class="pill">Docker</li><li class="pill">Kubernetes (OpenShift)</li><li class="pill">TeamCity</li><li class="pill">Jenkins</li><li class="pill">GitHub Actions</li><li class="pill">Blue/green releases</li><li class="pill">Kibana log analysis</li><li class="pill">Micrometer / Prometheus</li><li class="pill">OpenTelemetry (GenAI)</li><li class="pill">Grafana</li><li class="pill">AWS</li><li class="pill">Heroku</li><li class="pill">Azure</li><li class="pill">Git</li>
+              <li class="pill">Docker</li><li class="pill">Kubernetes (OpenShift)</li><li class="pill">TeamCity</li><li class="pill">Jenkins</li><li class="pill">GitHub Actions</li><li class="pill">Blue/green releases</li><li class="pill">Kibana log analysis</li><li class="pill">Micrometer / Prometheus</li><li class="pill">OpenTelemetry (GenAI)</li><li class="pill">Grafana</li><li class="pill">AWS</li><li class="pill">AWS CDK</li><li class="pill">AWS SAM</li><li class="pill">Terraform</li><li class="pill">CloudWatch &amp; SNS</li><li class="pill">Lambda &amp; DynamoDB</li><li class="pill">Heroku</li><li class="pill">Azure</li><li class="pill">Git</li>
             </ul>
-            <p class="evidence"><b>Where:</b> containerised services on OpenShift at Gallagher, monthly blue/green releases for Farmers Insurance, and CI on every public repository linked above.</p>
+            <p class="evidence"><b>Where:</b> containerised services on OpenShift at Gallagher, monthly blue/green releases for Farmers Insurance, three AWS stacks written as code (CDK, SAM, Terraform), and CI on every public repository linked above.</p>
           </article>
 
           <article class="card domain reveal" style="--d:80ms">
