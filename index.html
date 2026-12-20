@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5h9cCulCKnggbQn3YdQ8p8Rg/pvBwbmXagkwnLy6nVA=' 'sha256-Yu8gJF20IASiMiSCBC5WqOdywSRmeF3KkdpxAJ4GeKk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5h9cCulCKnggbQn3YdQ8p8Rg/pvBwbmXagkwnLy6nVA=' 'sha256-1g+YB6TOQ7M7xugnQLmuxSfVYoPK1gBXvo6dm1GmAIA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Aditya Tripathi – Senior Software Engineer &amp; Tech Lead</title>
   <meta name="description" content="Senior Software Engineer and Tech Lead with 9+ years in Java and Spring Boot. I design backend systems, lead engineering teams, and build AI agents and MCP servers.">
@@ -22,7 +22,7 @@
   <meta name="twitter:description" content="9+ years in Java and Spring Boot. AI agents, MCP servers and LLM platforms, and the leadership to ship them.">
   <meta name="twitter:image" content="https://adit12t.github.io/og-image.png">
   <meta name="twitter:image:alt" content="Aditya Tripathi, Senior Software Engineer and Tech Lead">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://adit12t.github.io/","dateModified":"2026-12-16","mainEntity":{"@type":"Person","name":"Aditya Tripathi","jobTitle":"Senior Software Engineer & Tech Lead","url":"https://adit12t.github.io/","image":"https://adit12t.github.io/og-image.png","sameAs":["https://www.linkedin.com/in/aditya12t","https://github.com/Adit12T"],"alumniOf":{"@type":"CollegeOrUniversity","name":"University of South Carolina"},"knowsAbout":["Java","Spring Boot","Microservices","AI agents","Model Context Protocol (MCP)","LLM platforms","OpenTelemetry","AWS (CDK, Lambda, CloudWatch)","Terraform","EDI","HL7 FHIR","Technical leadership"]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://adit12t.github.io/","dateModified":"2026-12-20","mainEntity":{"@type":"Person","name":"Aditya Tripathi","jobTitle":"Senior Software Engineer & Tech Lead","url":"https://adit12t.github.io/","image":"https://adit12t.github.io/og-image.png","sameAs":["https://www.linkedin.com/in/aditya12t","https://github.com/Adit12T"],"alumniOf":{"@type":"CollegeOrUniversity","name":"University of South Carolina"},"knowsAbout":["Java","Spring Boot","Microservices","AI agents","Model Context Protocol (MCP)","LLM platforms","OpenTelemetry","AWS (CDK, Lambda, CloudWatch)","Terraform","EDI","HL7 FHIR","Technical leadership"]}}</script>
   <meta name="theme-color" content="#090A0F">
   <meta name="color-scheme" content="dark light">
   <link rel="canonical" href="https://adit12t.github.io/">
@@ -480,60 +480,9 @@
       <div class="wrap">
         <p class="kicker reveal">Featured work</p>
         <h2 id="work-title" class="reveal">Projects &amp; system architecture</h2>
-        <p class="section-intro reveal">The AI tooling originals are used by developers in internal environments at Arthur J. Gallagher &amp; Co. and stay private. Each links to a public demo version I wrote from scratch with sample data, and I'm happy to demo any of them live.</p>
+        <p class="section-intro reveal">The MCP server and the two agents are used by developers in internal environments at Arthur J. Gallagher &amp; Co. and stay private; each links to a public demo version I wrote from scratch with sample data. local-rag is fully open source. I'm happy to demo any of them live.</p>
 
         <div class="bento">
-          <!-- Debugging agent -->
-          <article class="card b-3 reveal">
-            <p class="tagline"><span class="chip">Featured</span>AI agent · Debugging</p>
-            <h3>From Kibana error to verified fix: a Java debugging agent</h3>
-            <p class="summary">An agent that takes a Java error from Kibana logs to a root cause, a recommended fix, a regression test, and a check that the error is gone.</p>
-            <div class="block stack-block">
-              <p class="block-label">Architecture &amp; execution</p>
-              <ul>
-                <li>Pulls errors and stack traces from Kibana and traces each one to the exact class and line.</li>
-                <li>Works out the root cause and recommends fixes inside IntelliJ IDEA Ultimate, where developers already work.</li>
-                <li>Closes the loop: writes a regression test that fails on the bug and passes after the fix, confirms the failure is reproducible, then re-checks Kibana to confirm the error no longer appears.</li>
-              </ul>
-            </div>
-            <div class="flowline" aria-label="Pipeline">
-              <span>Logs</span><i>→</i><span>class:line</span><i>→</i><span>Diagnose</span><i>→</i><span>Test</span><i>→</i><span>Verify</span>
-            </div>
-            <ul class="pills" aria-label="Tech stack">
-              <li class="pill">Claude</li><li class="pill">MCP</li><li class="pill">Java</li><li class="pill">Kibana</li><li class="pill">IntelliJ IDEA</li>
-            </ul>
-            <div class="card-foot">
-              <span class="proof">eval 10/10 · tests fail before, pass after the fix</span>
-              <a class="link" href="https://github.com/Adit12T/java-debugging-agent-demo" rel="noopener">View the demo code on GitHub →</a>
-            </div>
-          </article>
-
-          <!-- EDI agent -->
-          <article class="card b-3 reveal" style="--d:80ms">
-            <p class="tagline">AI agent · Data reconciliation</p>
-            <h3>An EDI reconciliation agent that finds what's missing between environments</h3>
-            <p class="summary">An agent that compares EDI files across two environments and reports what is missing, duplicated or extra, with the likely cause.</p>
-            <div class="block stack-block">
-              <p class="block-label">Architecture &amp; execution</p>
-              <ul>
-                <li>Finds clients enabled in both environments, so every comparison is like-for-like.</li>
-                <li>Pulls each client's EDI files for a chosen line of business and compares them item by item.</li>
-                <li>Turns raw differences into a readable report: missing, duplicate and extra items, each with a likely cause.</li>
-                <li>Adds a release decision written by Claude or any OpenAI-compatible model, checked against a policy in code so a model can never drop or downgrade a finding.</li>
-              </ul>
-            </div>
-            <div class="flowline" aria-label="Pipeline">
-              <span>Client lists</span><i>→</i><span>Enabled in both</span><i>→</i><span>Parse EDI</span><i>→</i><span>Compare</span><i>→</i><span>Report</span>
-            </div>
-            <ul class="pills" aria-label="Tech stack">
-              <li class="pill">Claude</li><li class="pill">MCP</li><li class="pill">Java</li><li class="pill">EDI</li><li class="pill">IntelliJ IDEA</li>
-            </ul>
-            <div class="card-foot">
-              <span class="proof">eval 10/10 · precision and recall 1.00</span>
-              <a class="link" href="https://github.com/Adit12T/edi-reconciliation-agent-demo" rel="noopener">View the demo code on GitHub →</a>
-            </div>
-          </article>
-
           <!-- MCP server -->
           <article class="card flagship b-6 reveal">
             <p class="tagline"><span class="chip">Platform</span>Model Context Protocol · Powers both agents</p>
@@ -563,6 +512,90 @@
             <div class="card-foot">
               <span class="proof">public demo · 6 tools · 35 tests · 65-case eval suite gates every push</span>
               <a class="link" href="https://github.com/Adit12T/spring-boot-mcp-server" rel="noopener">View the demo code on GitHub →</a>
+            </div>
+          </article>
+
+          <!-- RAG workbench -->
+          <article class="card b-6 reveal" style="--d:40ms">
+            <p class="tagline"><span class="chip">New · Dec 2026</span>RAG · Open source · Nine modes in one app</p>
+            <h3>local-rag: a private RAG workbench with verified citations and access control</h3>
+            <p class="summary">One app over your own folders and uploads: document Q&amp;A, a support bot, hybrid search, chat with your database, research reports, code questions and an eval dashboard, all from one index and one sign-in. Runs fully local on Ollama, or on any OpenAI-compatible API.</p>
+            <div class="split">
+              <div class="block">
+                <p class="block-label">The problem &amp; approach</p>
+                <p>RAG answers are only useful if you can check them and if people see only what they may read. Every citation is matched to an exact quote in its source, and access rules filter the search before ranking, so a document a user may not read never reaches the model, the answer or the list of sources.</p>
+              </div>
+              <div class="block">
+                <p class="block-label">Architecture &amp; execution</p>
+                <ul>
+                  <li>Hybrid retrieval: BM25 and vectors fused with RRF or convex weights, MMR, and FlashRank or cross-encoder reranking, with a lab to compare settings side by side.</li>
+                  <li>Corrective and agentic RAG: graded searches, retries, read-only tools, and sentence-level checks that flag unsupported claims.</li>
+                  <li>Text-to-SQL over SQLite, CSV, PostgreSQL, MySQL and SQL Server: one checked, read-only query, always shown. Tables and images are indexed too.</li>
+                  <li>Guardrails for prompt injection, personal data and leaks; local users and groups with Argon2id, CSRF protection and a tamper-evident audit log.</li>
+                  <li>Research assistant: a plan you approve, a budget, evidence cards with verbatim quotes, and a checked, cited report.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="flowline" aria-label="Request flow">
+              <span>Question</span><i>→</i><span>Guardrails</span><i>→</i><span>ACL filter</span><i>→</i><span>BM25 + vectors</span><i>→</i><span>Rerank</span><i>→</i><span>Grounded answer</span><i>→</i><span>Quote-checked citations</span>
+            </div>
+            <ul class="pills" aria-label="Tech stack">
+              <li class="pill">Python</li><li class="pill">FastAPI</li><li class="pill">Ollama</li><li class="pill">Chroma / pgvector</li><li class="pill">SQLite FTS5</li><li class="pill">FlashRank</li><li class="pill">sqlglot</li><li class="pill">DuckDB</li><li class="pill">tree-sitter</li><li class="pill">Playwright</li>
+            </ul>
+            <div class="card-foot">
+              <span class="proof">189 tests · 51 live security probes · browser test of every tab · CI on every push</span>
+              <a class="link" href="https://github.com/Adit12T/local-rag" rel="noopener">View the code on GitHub →</a>
+            </div>
+          </article>
+
+          <!-- Debugging agent -->
+          <article class="card b-3 reveal" style="--d:80ms">
+            <p class="tagline"><span class="chip">Featured</span>AI agent · Debugging</p>
+            <h3>From Kibana error to verified fix: a Java debugging agent</h3>
+            <p class="summary">An agent that takes a Java error from Kibana logs to a root cause, a recommended fix, a regression test, and a check that the error is gone.</p>
+            <div class="block stack-block">
+              <p class="block-label">Architecture &amp; execution</p>
+              <ul>
+                <li>Pulls errors and stack traces from Kibana and traces each one to the exact class and line.</li>
+                <li>Works out the root cause and recommends fixes inside IntelliJ IDEA Ultimate, where developers already work.</li>
+                <li>Closes the loop: writes a regression test that fails on the bug and passes after the fix, confirms the failure is reproducible, then re-checks Kibana to confirm the error no longer appears.</li>
+              </ul>
+            </div>
+            <div class="flowline" aria-label="Pipeline">
+              <span>Logs</span><i>→</i><span>class:line</span><i>→</i><span>Diagnose</span><i>→</i><span>Test</span><i>→</i><span>Verify</span>
+            </div>
+            <ul class="pills" aria-label="Tech stack">
+              <li class="pill">Claude</li><li class="pill">MCP</li><li class="pill">Java</li><li class="pill">Kibana</li><li class="pill">IntelliJ IDEA</li>
+            </ul>
+            <div class="card-foot">
+              <span class="proof">eval 10/10 · tests fail before, pass after the fix</span>
+              <a class="link" href="https://github.com/Adit12T/java-debugging-agent-demo" rel="noopener">View the demo code on GitHub →</a>
+            </div>
+          </article>
+
+          <!-- EDI agent -->
+          <article class="card b-3 reveal" style="--d:160ms">
+            <p class="tagline">AI agent · Data reconciliation</p>
+            <h3>An EDI reconciliation agent that finds what's missing between environments</h3>
+            <p class="summary">An agent that compares EDI files across two environments and reports what is missing, duplicated or extra, with the likely cause.</p>
+            <div class="block stack-block">
+              <p class="block-label">Architecture &amp; execution</p>
+              <ul>
+                <li>Finds clients enabled in both environments, so every comparison is like-for-like.</li>
+                <li>Pulls each client's EDI files for a chosen line of business and compares them item by item.</li>
+                <li>Turns raw differences into a readable report: missing, duplicate and extra items, each with a likely cause.</li>
+                <li>Adds a release decision written by Claude or any OpenAI-compatible model, checked against a policy in code so a model can never drop or downgrade a finding.</li>
+              </ul>
+            </div>
+            <div class="flowline" aria-label="Pipeline">
+              <span>Client lists</span><i>→</i><span>Enabled in both</span><i>→</i><span>Parse EDI</span><i>→</i><span>Compare</span><i>→</i><span>Report</span>
+            </div>
+            <ul class="pills" aria-label="Tech stack">
+              <li class="pill">Claude</li><li class="pill">MCP</li><li class="pill">Java</li><li class="pill">EDI</li><li class="pill">IntelliJ IDEA</li>
+            </ul>
+            <div class="card-foot">
+              <span class="proof">eval 10/10 · precision and recall 1.00</span>
+              <a class="link" href="https://github.com/Adit12T/edi-reconciliation-agent-demo" rel="noopener">View the demo code on GitHub →</a>
             </div>
           </article>
 
@@ -690,13 +723,6 @@
             <p>A task agent that plans, uses tools and checks its progress. File access is limited to one workspace, web fetches cannot reach localhost or your network, and shell commands need approval.</p>
             <ul class="pills" aria-label="Tech stack"><li class="pill">Python</li><li class="pill">Ollama</li><li class="pill">Tool calling</li></ul>
             <div class="repo-links"><a class="link" href="https://github.com/Adit12T/auto-agent" rel="noopener">Code →</a></div>
-          </article>
-          <article class="repo">
-            <p class="tagline">RAG · Document chat</p>
-            <h3>local-rag</h3>
-            <p>Agentic, corrective RAG over your own folders and uploads. Answers are graded and verified sentence by sentence, it re-searches unsupported claims, and the index updates itself when files change.</p>
-            <ul class="pills" aria-label="Tech stack"><li class="pill">Python</li><li class="pill">Ollama</li><li class="pill">OpenAI-compatible</li><li class="pill">Chroma / pgvector</li><li class="pill">FastAPI</li></ul>
-            <div class="repo-links"><a class="link" href="https://github.com/Adit12T/local-rag" rel="noopener">Code →</a></div>
           </article>
           <article class="repo">
             <p class="tagline">Assistant · Private by design</p>
@@ -1194,6 +1220,28 @@
 
       // System design walkthroughs: tabs per system, each step explains itself.
       var systems = [
+        { name: 'Spring Boot MCP server', url: 'https://github.com/Adit12T/spring-boot-mcp-server',
+          lede: 'One Spring Boot service that gives both agents safe, shared access to engineering tools through the Model Context Protocol.',
+          proof: '6 tools · 35 tests · 65-case eval suite gates every push',
+          steps: [
+            ['Connect', 'Agent over MCP', 'A Claude agent connects over MCP and asks for a tool. It never talks to the underlying systems directly.'],
+            ['Guard', 'OAuth 2.1 · JWT', 'Every request needs a signed token from the configured issuer; tokens for another service fail audience validation.', true],
+            ['Guard', 'Rate limit + audit', 'Each call is rate limited and written to an audit trail with a hash of its arguments.', true],
+            ['Scope', 'Scoped tool access', 'Each agent can call only the tools its scope allows: EDI compare, mapping and rule lookup, source search, log and doc lookup.'],
+            ['Guard', 'Human approval', 'For large refunds the agent can only ask. A person approves, and nobody can approve their own request.', true],
+            ['Observe', 'Metrics', 'Every call is timed and counted in Micrometer and Prometheus.']
+          ] },
+        { name: 'local-rag (RAG workbench)', url: 'https://github.com/Adit12T/local-rag',
+          lede: 'A question to a cited answer you can check. Access rules filter before ranking, and every citation must match an exact quote.',
+          proof: '189 tests · 51 live security probes · browser test of every tab',
+          steps: [
+            ['Guard', 'Input rails', 'Normalises the text and checks for prompt injection, personal data and secrets before anything is searched.', true],
+            ['Filter', 'Access control', 'Keeps only chunks from files the user\'s groups may read. This happens before ranking, in every store and tool.', true],
+            ['Retrieve', 'BM25 + vectors', 'Runs keyword and vector search and fuses them with RRF or convex weights, then reranks.'],
+            ['Grade', 'Corrective RAG', 'Grades the results. Weak results trigger another search; irrelevant ones mean \'not found\' instead of a guess.'],
+            ['Answer', 'Grounded prompt', 'Sources go to the model as untrusted, delimited data, and the answer must cite them.'],
+            ['Verify', 'Quote-checked citations', 'Each cited sentence is matched to an exact quote in its source and marked verified, weak or unsupported.', true]
+          ] },
         { name: 'Java debugging agent', url: 'https://github.com/Adit12T/java-debugging-agent-demo',
           lede: 'From a Java error in Kibana to a verified fix. The agent drafts, but tests and logs decide whether the fix counts.',
           proof: 'eval 10/10 · tests fail before the fix and pass after',
@@ -1216,17 +1264,6 @@
             ['Report', 'Missing, duplicate, extra', 'Turns raw differences into a readable report, each item with a likely cause.'],
             ['Decide', 'Release decision', 'Claude or any OpenAI-compatible model writes a release recommendation from the report.'],
             ['Guard', 'Policy in code', 'Code checks the decision, so a model can never drop or downgrade a finding.', true]
-          ] },
-        { name: 'Spring Boot MCP server', url: 'https://github.com/Adit12T/spring-boot-mcp-server',
-          lede: 'One Spring Boot service that gives both agents safe, shared access to engineering tools through the Model Context Protocol.',
-          proof: '6 tools · 35 tests · 65-case eval suite gates every push',
-          steps: [
-            ['Connect', 'Agent over MCP', 'A Claude agent connects over MCP and asks for a tool. It never talks to the underlying systems directly.'],
-            ['Guard', 'OAuth 2.1 · JWT', 'Every request needs a signed token from the configured issuer; tokens for another service fail audience validation.', true],
-            ['Guard', 'Rate limit + audit', 'Each call is rate limited and written to an audit trail with a hash of its arguments.', true],
-            ['Scope', 'Scoped tool access', 'Each agent can call only the tools its scope allows: EDI compare, mapping and rule lookup, source search, log and doc lookup.'],
-            ['Guard', 'Human approval', 'For large refunds the agent can only ask. A person approves, and nobody can approve their own request.', true],
-            ['Observe', 'Metrics', 'Every call is timed and counted in Micrometer and Prometheus.']
           ] },
         { name: 'Exception Desk', url: 'https://github.com/Adit12T/claims-exception-agent',
           lede: 'A forward-deployed agent for health-insurance claim exceptions. Rules do most of the work; a model only proposes, and code decides.',
