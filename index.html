@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5h9cCulCKnggbQn3YdQ8p8Rg/pvBwbmXagkwnLy6nVA=' 'sha256-1g+YB6TOQ7M7xugnQLmuxSfVYoPK1gBXvo6dm1GmAIA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5h9cCulCKnggbQn3YdQ8p8Rg/pvBwbmXagkwnLy6nVA=' 'sha256-xOzC6KxLlJiXAOor5jx8ejC5SglrYV5vAojchNH1DZE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Aditya Tripathi – Senior Software Engineer &amp; Tech Lead</title>
   <meta name="description" content="Senior Software Engineer and Tech Lead with 9+ years in Java and Spring Boot. I design backend systems, lead engineering teams, and build AI agents and MCP servers.">
@@ -22,7 +22,7 @@
   <meta name="twitter:description" content="9+ years in Java and Spring Boot. AI agents, MCP servers and LLM platforms, and the leadership to ship them.">
   <meta name="twitter:image" content="https://adit12t.github.io/og-image.png">
   <meta name="twitter:image:alt" content="Aditya Tripathi, Senior Software Engineer and Tech Lead">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://adit12t.github.io/","dateModified":"2026-12-20","mainEntity":{"@type":"Person","name":"Aditya Tripathi","jobTitle":"Senior Software Engineer & Tech Lead","url":"https://adit12t.github.io/","image":"https://adit12t.github.io/og-image.png","sameAs":["https://www.linkedin.com/in/aditya12t","https://github.com/Adit12T"],"alumniOf":{"@type":"CollegeOrUniversity","name":"University of South Carolina"},"knowsAbout":["Java","Spring Boot","Microservices","AI agents","Model Context Protocol (MCP)","LLM platforms","OpenTelemetry","AWS (CDK, Lambda, CloudWatch)","Terraform","EDI","HL7 FHIR","Technical leadership"]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://adit12t.github.io/","dateModified":"2026-12-21","mainEntity":{"@type":"Person","name":"Aditya Tripathi","jobTitle":"Senior Software Engineer & Tech Lead","url":"https://adit12t.github.io/","image":"https://adit12t.github.io/og-image.png","sameAs":["https://www.linkedin.com/in/aditya12t","https://github.com/Adit12T"],"alumniOf":{"@type":"CollegeOrUniversity","name":"University of South Carolina"},"knowsAbout":["Java","Spring Boot","Microservices","AI agents","Model Context Protocol (MCP)","LLM platforms","OpenTelemetry","AWS (CDK, Lambda, CloudWatch)","Terraform","EDI","HL7 FHIR","Technical leadership"]}}</script>
   <meta name="theme-color" content="#090A0F">
   <meta name="color-scheme" content="dark light">
   <link rel="canonical" href="https://adit12t.github.io/">
@@ -517,9 +517,9 @@
 
           <!-- RAG workbench -->
           <article class="card b-6 reveal" style="--d:40ms">
-            <p class="tagline"><span class="chip">New · Dec 2026</span>RAG · Open source · Nine modes in one app</p>
-            <h3>local-rag: a private RAG workbench with verified citations and access control</h3>
-            <p class="summary">One app over your own folders and uploads: document Q&amp;A, a support bot, hybrid search, chat with your database, research reports, code questions and an eval dashboard, all from one index and one sign-in. Runs fully local on Ollama, or on any OpenAI-compatible API.</p>
+            <p class="tagline"><span class="chip">New · Dec 2026</span>RAG · Open source · Nine modes and a production API</p>
+            <h3>local-rag: a private RAG workbench and production API with verified citations</h3>
+            <p class="summary">One app over your own folders and uploads: document Q&amp;A, a support bot, hybrid search, chat with your database, research reports, code questions and an eval dashboard, all from one index and one sign-in. Other programs use the same documents through a versioned, OpenAI-compatible API. Runs fully local on Ollama, or on any OpenAI-compatible API.</p>
             <div class="split">
               <div class="block">
                 <p class="block-label">The problem &amp; approach</p>
@@ -532,6 +532,7 @@
                   <li>Corrective and agentic RAG: graded searches, retries, read-only tools, and sentence-level checks that flag unsupported claims.</li>
                   <li>Text-to-SQL over SQLite, CSV, PostgreSQL, MySQL and SQL Server: one checked, read-only query, always shown. Tables and images are indexed too.</li>
                   <li>Guardrails for prompt injection, personal data and leaks; local users and groups with Argon2id, CSRF protection and a tamper-evident audit log.</li>
+                  <li>Production API: hashed, scoped keys that never exceed their owner's access, a bounded queue in front of the model, live streaming, background ingestion, signed webhooks, and Prometheus metrics.</li>
                   <li>Research assistant: a plan you approve, a budget, evidence cards with verbatim quotes, and a checked, cited report.</li>
                 </ul>
               </div>
@@ -540,10 +541,10 @@
               <span>Question</span><i>→</i><span>Guardrails</span><i>→</i><span>ACL filter</span><i>→</i><span>BM25 + vectors</span><i>→</i><span>Rerank</span><i>→</i><span>Grounded answer</span><i>→</i><span>Quote-checked citations</span>
             </div>
             <ul class="pills" aria-label="Tech stack">
-              <li class="pill">Python</li><li class="pill">FastAPI</li><li class="pill">Ollama</li><li class="pill">Chroma / pgvector</li><li class="pill">SQLite FTS5</li><li class="pill">FlashRank</li><li class="pill">sqlglot</li><li class="pill">DuckDB</li><li class="pill">tree-sitter</li><li class="pill">Playwright</li>
+              <li class="pill">Python</li><li class="pill">FastAPI</li><li class="pill">Ollama</li><li class="pill">Chroma / pgvector</li><li class="pill">SQLite FTS5</li><li class="pill">FlashRank</li><li class="pill">sqlglot</li><li class="pill">DuckDB</li><li class="pill">tree-sitter</li><li class="pill">Prometheus</li><li class="pill">Docker</li>
             </ul>
             <div class="card-foot">
-              <span class="proof">189 tests · 51 live security probes · browser test of every tab · CI on every push</span>
+              <span class="proof">239 tests · 1,409 generated API requests without a server error · CI on every push</span>
               <a class="link" href="https://github.com/Adit12T/local-rag" rel="noopener">View the code on GitHub →</a>
             </div>
           </article>
@@ -1233,7 +1234,7 @@
           ] },
         { name: 'local-rag (RAG workbench)', url: 'https://github.com/Adit12T/local-rag',
           lede: 'A question to a cited answer you can check. Access rules filter before ranking, and every citation must match an exact quote.',
-          proof: '189 tests · 51 live security probes · browser test of every tab',
+          proof: '239 tests · 1,409 generated API requests without a server error',
           steps: [
             ['Guard', 'Input rails', 'Normalises the text and checks for prompt injection, personal data and secrets before anything is searched.', true],
             ['Filter', 'Access control', 'Keeps only chunks from files the user\'s groups may read. This happens before ranking, in every store and tool.', true],
